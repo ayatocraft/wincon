@@ -1,0 +1,300 @@
+# Wincon Terms of Use and Software License
+
+Creator: ayatocraft
+Applicable Product: Wincon
+Applicable Versions: Wincon 12 Horizon and its successors
+Effective Date: The date of publication of these terms
+
+These terms define the conditions for using the software "Wincon" (hereinafter referred to as "the Software"), which is developed and published by ayatocraft (hereinafter referred to as "the Operator"). They also outline the rights granted to users, the terms for using third-party services, and the applicable software license.
+
+By accessing, copying, modifying, redistributing, or otherwise using the Software, you acknowledge that you have reviewed and agreed to these terms and the accompanying software license.
+
+## Terms of Use
+
+**Article 1 (Definitions)**
+
+1. "Wincon" refers to the web-based desktop environment developed, published, and managed by the Operator, including all associated features, applications, modules, related programs, data, and any other related content.
+2. "The Operator" refers to ayatocraft, the entity responsible for the development, publication, and management of Wincon.
+3. "User" refers to any individual or organization that accesses, launches, uses, copies, modifies, or redistributes the Software.
+4. "Third-party services" refers to services provided by entities other than the Operator, such as GitHub, GitHub Pages, and Supabase.
+5. "Module" refers to additional applications, extensions, programs, and related data that operate within the Wincon environment.
+6. "Beta version" refers to a version that is not intended as a final, stable release; it may contain experimental or incomplete features, or reflect changes currently under development.
+
+**Article 2 (Grant of License)**
+
+1. Subject to compliance with these terms and the software license, the Operator grants the User a non-exclusive right to use Wincon. 2. Users may utilize Wincon for personal use, study, research, verification, development, or other purposes, within the scope of the conditions set forth in these Terms.
+3. No separate authorization from the operator is required to use this software. However, users must respect the rights of third parties and comply with all applicable laws and these Terms.
+4. The license granted under this Article does not constitute a transfer of any copyrights or other intellectual property rights held by the operator.
+
+**Article 3 (Reproduction and Redistribution)**
+
+1. Users may reproduce all or part of Wincon, provided that they comply with these Terms and any accompanying licenses.
+2. Users may provide, publish, distribute, or redistribute copies of Wincon to third parties.
+3. When redistributing, users must not improperly remove or alter the original copyright notices, operator identification, license notices, or any third-party license notices.
+4. Users must not make any representations that would lead others to mistakenly believe that a redistributed version of Wincon is an official release from the operator.
+5. If any modifications have been made to the redistributed material, the nature of these changes and the fact that the version differs from the official release must be clearly indicated to the extent possible.
+6. Older versions, modified versions, and copies containing custom configurations may also be redistributed, provided they meet the conditions set forth in this Article.
+
+**Article 4 (Modification and Derivative Works)**
+
+1. Users may modify Wincon’s source code, HTML, CSS, JavaScript, settings, screen layouts, and other components.
+2. Users may use modified versions of Wincon for personal purposes, or publish, provide, or redistribute them to third parties.
+3. The operator shall not be held liable for any malfunctions, instability, compatibility issues, data loss, or other problems arising from such modifications, except in cases where such a disclaimer of liability is not permitted by law. 4. It is desirable that modified versions be distinguishable from the official version developed or approved by the operators.
+5. Developers of modified versions shall be responsible for handling inquiries, maintenance, support, and operational guarantees related to their respective modified versions.
+
+**Article 5 (Prohibited Acts Regarding Modification and Use)**
+
+1. Users shall not modify, use, distribute, or incorporate Wincon for any purpose intended to cause harm to human life, physical well-being, or health.
+2. Modification or use intended to cause intentional damage to the natural environment, ecosystems, or flora and fauna is prohibited.
+3. Modification or use intended to cause damage to the property of others—including belongings, facilities, structures, equipment, or other assets—is prohibited.
+4. The software shall not be used for unauthorized access, illicit acquisition of information, harassment of third parties, violations of the law, or any other inappropriate purposes.
+5. Modification, distribution, or use intended to infringe upon the rights of third parties is prohibited.
+6. This article is not intended to restrict standard programming study, modifications to screen design, the addition of features, improvements to compatibility, verification, or safe experimentation.
+
+**Article 6 (Use of Third-Party Services)**
+
+1. Wincon may utilize services provided by third parties to facilitate the provision and distribution of its features.
+2. Currently, Wincon is hosted and distributed via GitHub Pages, and services such as Supabase may be used for online functionality or the retrieval of application-related information.
+3. GitHub and Supabase are independent third-party entities; they are not the operators, developers, or support providers of Wincon.
+4. The use of third-party services is subject to the terms of service, privacy policies, licenses, and other conditions established by the respective service providers.
+5. Wincon may become partially or entirely unavailable due to factors beyond the operators' control, such as changes to third-party service specifications, technical failures, service interruptions, usage restrictions, changes to pricing structures, account limitations, or other similar issues. 6. The operator does not guarantee the continuous provision, availability, data retention, communication speed, security, or the long-term maintenance of the specifications of any third-party services.
+7. In the event of any discrepancy between the terms and conditions of a third-party service and these Terms, the terms and conditions established by the respective third-party service provider shall take precedence regarding matters related to that service.
+
+**Article 7 (Publication via GitHub Pages)**
+
+1. The web-based version of Wincon may be published using GitHub Pages.
+2. The availability, publication settings, distribution restrictions, access limitations, and other specifications of GitHub Pages are subject to the discretion and terms of service of GitHub.
+3. Disruptions or changes to the specifications of GitHub Pages may result in the inability to properly launch, update, download, or otherwise use the functions of Wincon.
+4. The operator is not the provider of the GitHub Pages service and holds no authority over its operation or management.
+5. GitHub’s trademarks, logos, and other intellectual property belong to their respective owners. The use of GitHub Pages by Wincon does not imply any official endorsement, partnership, or guarantee by GitHub.
+
+**Article 8 (Online Features via Supabase)**
+
+1. Wincon may use Supabase to retrieve or manage online data, such as application information, module information, and other data.
+2. Disruptions or changes to Supabase’s databases, APIs, Edge Functions, or other features may cause related functions to cease operating correctly.
+3. An internet connection may be required to use these online features.
+4. Data retrieval, storage, synchronization, or updates may fail due to factors such as network conditions, server status, usage restrictions, or other variables.
+5. The operator does not guarantee that data stored on Supabase will be permanently retained, remain free from loss, or continue to be accessible in the future.
+6. Users should refer to the official documentation provided by Supabase regarding the terms and conditions of its service and the handling of data. **Article 9 (Beta Versions and Experimental Features)**
+
+1. Wincon may include beta versions, trial versions, preview versions, features still under development, or experimental features.
+2. Beta versions do not guarantee the same level of quality, performance, reliability, or compatibility as a formal, stable release.
+3. Features in beta versions may be modified, removed, added, suspended, or have their specifications changed without prior notice.
+4. Beta versions may be subject to issues such as failure to launch, display errors, unexpected behavior, data loss, resetting of settings, communication errors, or other technical problems.
+5. The operator does not guarantee the correction of defects, responses to inquiries, improvements to features, or the transition of beta features to a final, stable version.
+6. Users who choose to use beta versions do so at their own discretion and risk; users are responsible for backing up their data as necessary.
+7. While feedback, reports, and suggestions regarding beta versions are welcome, the operator is under no obligation to act upon them.
+
+**Article 10 (Development and Support)**
+
+1. Wincon may be developed and managed by an individual or a small-scale development team.
+2. The operator acknowledges that time and human resources available for development, bug fixes, updates, maintenance, and responding to inquiries are limited.
+3. Consequently, responses to inquiries, the resolution of issues, the addition of features, and the release of updates may be delayed.
+4. The operator is under no obligation to respond to every inquiry, fix every defect, or provide updates within any specific timeframe.
+5. Development, updates, or support for Wincon may be suspended, either temporarily or for an extended period.
+6. Users acknowledge that support from the operator is not guaranteed to be available at all times.
+
+**Article 11 (Operating Environment and Compatibility)**
+
+1. Wincon operates using a web browser and its corresponding execution environment. 2. Performance and display may vary depending on factors such as the browser, operating system (OS), device, screen size, memory, network environment, and other conditions.
+3. We do not guarantee that the service will function correctly on all devices, operating systems, browsers, or versions thereof.
+4. Features that were previously available may become unavailable due to browser updates, security restrictions, the deprecation of APIs, or changes to specifications.
+
+**Article 12 (Modules and Additional Applications)**
+
+1. In Wincon, users may be able to obtain or use additional modules and applications through the Module Center or other features.
+2. Some modules may be created by third parties other than the operator.
+3. The operator makes no guarantees regarding the content, quality, safety, functionality, or availability of modules created by third parties.
+4. If a module is subject to its own specific terms of use or license, the user must also comply with those terms.
+5. To the extent permitted by law, the operator shall not be held liable for any issues arising from the addition, removal, update, or modification of modules.
+
+**Article 13 (Management of Data and Settings)**
+
+1. Wincon may utilize browser-based storage mechanisms, including Local Storage, Session Storage, Service Workers, third-party services, or other storage areas.
+2. Stored data may include settings, user information, module information, usage history, and other information related to the user.
+3. Actions such as deleting browser data, clearing the cache, resetting a device, reaching storage capacity limits, or Stored data may be lost due to technical issues on the service provider's side or for other reasons.
+4. Users shall, as necessary, create backups of their important data.
+5. The operator does not guarantee the permanent storage, complete restoration, or indefinite retention of any data.
+
+**Article 14 (Updates)**
+
+1. Wincon may retrieve update information from GitHub or other distribution sources.
+2. An internet connection may be required to check for, download, or apply updates.
+3. The content, release timing, and frequency of updates are determined at the operator's discretion.
+4. Updates may result in changes to features, design, settings, data storage formats, or compatibility.
+5. In the event that an issue arises following an update, the operator does not guarantee that all such issues will be resolved immediately.
+
+**Article 15 (Intellectual Property Rights)**
+
+1. Rights pertaining to Wincon’s proprietary programs, designs, names, logos, screen layouts, documentation, and other content belong to their respective rights holders.
+2. Content for which the operator holds the rights may be used in accordance with the Wincon Software License, which is attached to these Terms.
+3. For third-party software, libraries, fonts, icons, images, or other materials included within Wincon, the rights and license terms of the respective third-party owners shall apply.
+4. These Terms do not transfer or grant to the user any copyrights, trademark rights, patent rights, or other rights held by third parties.
+5. Users must not use such content in any manner that violates the license terms of the respective third-party owners.
+
+**Article 16 (Prohibited Acts)**
+
+When using, reproducing, modifying, or redistributing Wincon, users must not engage in the following acts:
+
+1. Acts that violate laws, regulations, or public order and morals.
+2. Acts that infringe upon the rights, interests, or privacy of others.
+3. Use intended to cause harm to individuals, the natural environment, or the property of others.
+4. Impersonating the operator or any third party. 5. Misleading representations that imply a product or service is an official version of Wincon.
+6. Actions that violate the license terms of third parties.
+7. Actions intended to facilitate unauthorized access, illicit data acquisition, or disruption of the service.
+8. Any other actions deemed reasonably inappropriate by the operator.
+
+**Article 17 (Modification, Suspension, and Termination of Service)**
+
+1. The operator may modify the features, specifications, delivery methods, or published content of Wincon as necessary.
+2. The operator may suspend the provision of all or part of Wincon for reasons including maintenance, troubleshooting, development requirements, changes to third-party services, or other circumstances.
+3. The operator may discontinue the development, updates, or publication of Wincon.
+4. The operator will endeavor to provide advance notice regarding any modifications, suspensions, or terminations of the service; however, such notice may not be provided in cases of emergency or other unavoidable circumstances.
+5. The operator shall not be held liable for any disadvantages incurred by users due to the suspension or termination of the service, to the extent permitted by applicable law.
+
+**Article 18 (Disclaimer of Warranties)**
+
+1. Wincon is provided on an "as-is" and "as-available" basis.
+2. The operator does not guarantee that Wincon will always function correctly, be free from errors, be compatible with all environments, or meet the specific objectives of any user.
+3. The operator makes no warranties—express or implied—regarding the completeness, accuracy, reliability, availability, continuity, or security of Wincon, nor its compatibility with third-party services.
+4. For beta versions and experimental features, guarantees of operation and the scope of support are particularly limited.
+5. Nothing in this article shall limit any warranties or user rights that cannot be excluded or restricted under applicable law.
+
+**Article 19 (Limitation of Liability)**
+
+1. The operator shall not be held liable for any damages arising from the use or inability to use Wincon, to the extent permitted by applicable law. 2. The damages referred to in the preceding paragraph include, but are not limited to, loss of data, corruption of settings, business interruption, device malfunctions, and the suspension of third-party services.
+3. The limitation of liability set forth in this article shall not apply in cases where the operator has acted with intent or gross negligence, or where such limitation is not permitted under applicable law.
+4. To the extent that any provision is rendered invalid under the Consumer Contract Act or other applicable laws, the relevant laws shall prevail.
+
+**Article 20 (Use by Minors)**
+
+1. Minors who use Wincon shall consult with a guardian or other legal representative as necessary and ensure that their use is based on appropriate judgment.
+2. The creation and use of accounts for third-party services shall be subject to the age requirements and terms of use stipulated by each respective service.
+
+**Article 21 (Amendments to the Terms)**
+
+1. The operator may amend these Terms as necessary, including in response to changes in laws or regulations, the addition of new features, or modifications to the service.
+2. Amended Terms shall become effective upon their publication on a publicly accessible Wincon page or at another location designated by the operator. However, if specific procedures are required by law, such procedures shall be followed.
+3. Users are responsible for periodically reviewing the most current version of these Terms.
+
+**Article 22 (Governing Law and Jurisdiction)**
+
+1. These Terms shall be governed by and construed in accordance with the laws of Japan.
+2. In the event of any dispute arising in connection with these Terms or the use of Wincon, the parties shall seek to resolve the matter through appropriate means in accordance with applicable law.
+3. Nothing in this article shall limit any rights that users may have under mandatory legal provisions applicable to them.
+
+**Article 23 (Inquiries)**
+
+1. Inquiries, bug reports, suggestions for improvement, and other communications regarding Wincon should, in principle, be directed through the official GitHub repository managed by the operator.
+2. Responses to inquiries will be provided based on the operator’s current circumstances, and please note that it may take some time to receive a reply. 3. You must not post passwords, access tokens, API keys, personal information, or any other sensitive or confidential information in publicly accessible areas such as Issues.
+4. The operators may provide separate instructions regarding alternative communication methods in the event that GitHub is unavailable.
+
+---
+
+# Wincon Software License
+
+**Article 24 (Application of the License)**
+
+1. This license applies to the software components developed independently by Wincon.
+2. This license forms an integral part of the Terms of Service and establishes the terms and conditions for the reproduction, modification, redistribution, and use of Wincon.
+3. For third-party software, libraries, materials, and services included within Wincon, their respective licenses or terms of use shall take precedence.
+4. In the event of a conflict between the terms of this license and those of a third-party license, the third-party license shall prevail with respect to the third-party material in question.
+
+**Article 25 (Permitted Uses)**
+
+Provided that the user complies with this license and the Terms of Service, the user may perform the following actions:
+
+1. Reproduce all or part of Wincon.
+2. Redistribute Wincon to individuals, organizations, or other third parties.
+3. View, study, and analyze the source code of Wincon.
+4. Modify the programs, user interfaces, designs, features, and structure of Wincon.
+5. Publish or redistribute modified versions of Wincon.
+6. Integrate Wincon into other software, web services, or development projects.
+7. Retain, publish, and distribute previous versions or modified versions of Wincon.
+8. Use Wincon for the purposes of learning, research, verification, and development.
+
+**Article 26 (Conditions for Redistribution)**
+
+1. When redistributing Wincon, the user must retain this license and the copyright notice to the extent reasonably possible. 2. When redistributing a modified version of Wincon, it is recommended to clearly indicate that modifications have been made and to identify the party responsible for the redistribution.
+3. The redistributor must retain all license notices and copyright notices applicable to any third-party libraries or materials included.
+4. The redistributor must not make any representations that could lead others to mistakenly believe the redistributed version is an official release from the operators.
+5. The redistributor assumes full responsibility for providing support and guaranteeing the functionality of the redistributed version.
+
+**Article 27 (Conditions Regarding Modified Versions)**
+
+1. Modification of Wincon is permitted.
+2. However, it is prohibited to use or distribute a modified version for the purpose of intentionally causing harm to human life, physical well-being or health, the natural environment, ecosystems, or the property of others.
+3. If any unique features, programs, or external services are added to a modified version, the party responsible must comply with all applicable laws and the licenses governing those additions.
+4. Any issues arising from a modified version shall be addressed by the developer or distributor of that specific version.
+
+**Article 28 (Copyright and Reservation of Rights)**
+
+1. This license does not transfer the copyright of Wincon itself to the user.
+2. The operators and the respective rights holders reserve all rights not expressly granted under this license.
+3. All rights pertaining to the name, logo, and brand identity of Wincon, as well as any designations identifying it as an official release, remain with the operators or the respective rights holders.
+4. Users acknowledge that the permission granted to reproduce, modify, and redistribute Wincon does not authorize the unrestricted use of trademarks, logos, or other rights belonging to the operators or third parties.
+
+**Article 29 (Termination of License)**
+
+1. In the event that a user commits a material breach of this license or the Terms of Use, the permissions granted under this license may be terminated in accordance with applicable laws and the terms set forth herein. 2. Upon the termination of the license, the user may lose the right to create new reproductions, modifications, or redistributions.
+3. This article does not unduly restrict any rights granted under applicable law or third-party licenses.
+
+**Article 30 (No Warranty for the License)**
+
+1. Wincon is provided "as is," without any warranties, whether express or implied.
+2. The operator makes no warranties regarding the quality, accuracy, completeness, or operation of Wincon, its fitness for a particular purpose, or that it does not infringe upon the rights of third parties.
+3. This article does not waive any liability that cannot be excluded under applicable law.
+
+---
+
+# Third-Party Services and License References
+
+Wincon may utilize third-party services, libraries, and programs for its operation and the provision of its features.
+
+These services and programs are not developed by the operator and are subject to the terms of service, licenses, and copyright notices established by their respective providers.
+
+Third-party licenses apply independently of the license governing Wincon itself.
+
+**GitHub**
+
+GitHub is used for managing and publishing Wincon’s source code, as well as for web hosting via GitHub Pages.
+
+The use of GitHub’s services is governed by the terms of service established by GitHub. GitHub itself is not a licensor of Wincon.
+
+**Supabase**
+
+Supabase is used for online data management, retrieving application information, and other related functions within Wincon.
+
+Supabase’s cloud services are subject to the Supabase terms of service. Furthermore, any open-source software provided by Supabase is subject to the licenses specified in the respective repositories.
+
+**Other External Libraries**
+
+The following external libraries and services are utilized within Wincon’s HTML and JavaScript:
+
+- Font Awesome: For displaying icons
+Ably: Real-time communication functionality
+- Umami: Access analytics
+
+The licenses and terms of use for these libraries and services are governed by the documentation provided by their respective owners. Applicable terms may vary depending on the specific version of a library or the scope of its use.
+
+---
+
+# List of References
+
+The links provided in this section point to the official documentation for third-party services and libraries.
+
+- GitHub Terms of Service: GitHub’s terms of service
+- GitHub Pages: Official documentation for GitHub Pages
+- GitHub Repository Licensing: Information regarding licenses for repositories on GitHub
+- Supabase Terms of Service: Terms of service for Supabase cloud services
+- Supabase Privacy Policy: Supabase’s privacy policy
+- Supabase Open Source License: Licenses applicable to Supabase’s open-source code
+- Font Awesome License: Licensing information for Font Awesome
+- Ably License: Information regarding Ably’s libraries and services
+- Umami License: Licenses applicable to Umami’s source code
+
+---
+
+These terms and licenses establish the fundamental conditions for the publication and provision of Wincon.
+
+The operator may update the content of these terms and licenses in response to changes in Wincon’s development status, features, operating environment, or the third-party services utilized.
