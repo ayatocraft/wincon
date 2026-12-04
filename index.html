@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta name="wincon-version" content="Beta 13.0">
+<meta name="wincon-version" content="Beta 13.0.1">
 <meta name="wincon-product" content="Wincon 13 Aurora">
 <script>
 /* Wincon Early Boot Guard: must remain the first executable script. */
 (()=>{
  'use strict';
- const release=document.querySelector('meta[name="wincon-version"]')?.content||'Beta 13.0';
+ const release=document.querySelector('meta[name="wincon-version"]')?.content||'Beta 13.0.1';
  window.WINCON_RELEASE_STRING=release.trim();
  window.WINCON_PRODUCT_NAME=document.querySelector('meta[name="wincon-product"]')?.content||'Wincon 13 Aurora';
- window.WINCON_VERSION=(release.match(/\d+(?:\.\d+)*/)||['13.0'])[0];
+ window.WINCON_VERSION=(release.match(/\d+(?:\.\d+)*/)||['13.0.1'])[0];
  const RECOVERY_REQUEST='__WINCON_EARLY_RECOVERY_REQUEST__';
  const BOOT_STARTED_AT=performance.now();
  window.__WINCON_BOOT_STARTED_AT__=BOOT_STARTED_AT;
@@ -123,16 +123,6 @@ height:calc(100vh - 52px) !important;
 border-radius:0;
 }
 
-.window.snap-left,.window.snap-right{
-    position:fixed!important;
-    top:0!important;
-    width:50vw!important;
-    height:calc(100vh - 48px)!important;
-    max-width:50vw!important;
-    max-height:calc(100vh - 48px)!important;
-}
-.window.snap-left{left:0!important}
-.window.snap-right{left:50vw!important}
 .window.wincon-window-drag-target{transition:none!important}
 body.wincon-rtl{direction:rtl}
 body.wincon-rtl .titlebar,body.wincon-rtl .w12-start-shell{direction:rtl}
@@ -1420,8 +1410,8 @@ openSystemSettings(true);
 
 }
 function fullFactoryReset(){
-    if(typeof window.Wincon10AuroraFactoryReset==="function"){
-        return window.Wincon10AuroraFactoryReset();
+    if(typeof window.Wincon10HorizonFactoryReset==="function"){
+        return window.Wincon10HorizonFactoryReset();
     }
     if(!confirm("Winconを完全初期化しますか？"))return;
     localStorage.clear();
@@ -1508,11 +1498,11 @@ case "file":
 case "diskutility":
 openDiskUtility();
 break;
-case "Aurora-directory":
-openAuroraDirectory();
+case "horizon-directory":
+openHorizonDirectory();
 break;
-case "Aurora-note":
-openAuroraNote();
+case "horizon-note":
+openHorizonNote();
 break;
 case "miniapps-builder":
 openWinconMiniAppsBuilder();
@@ -1598,7 +1588,7 @@ case "appcenterdev":
   break;
 default:
   try {
-    // Use the canonical dispatcher defined by the later Aurora app registry.
+    // Use the canonical dispatcher defined by the later Horizon app registry.
     // The compatibility adapter only knows a subset of app types, so routing
     // every unlisted app directly to it prevented many built-in apps from opening.
     if (typeof window.launchItem === "function") {
@@ -1671,17 +1661,6 @@ window.Wincon12SystemWindow={
     }
 };
 
-function snapWinconWindow(win,edge){
- if(!win)return;
- win.classList.remove("snap-left","snap-right");
- if(edge==="left"||edge==="right"){
-  win.classList.remove("maximized");
-  win.classList.add(`snap-${edge}`);
- }else if(edge==="maximized"){
-  win.classList.remove("snap-left","snap-right");
-  win.classList.add("maximized");
- }
-}
 
 let activeWindowDrag = null;
 let activeWindowResize = null;
@@ -1718,27 +1697,12 @@ if (!window.__WINCON_SHARED_WINDOW_INTERACTIONS__) {
     drag.win.style.transform = "none";
     drag.win.style.willChange = "";
     drag.win.classList.remove("wincon-window-drag-target");
-    if (event.clientX < 16) snapWinconWindow(drag.win, "left");
-    else if (event.clientX > innerWidth - 16) snapWinconWindow(drag.win, "right");
-    else if (event.clientY < 8) snapWinconWindow(drag.win, "maximized");
    }
   }
   activeWindowResize = null;
  });
 }
 
-if(!window.__WINCON_WINDOW_KEYBOARD_SNAP__){
- window.__WINCON_WINDOW_KEYBOARD_SNAP__=true;
- window.addEventListener("keydown",event=>{
-  if(!event.metaKey&&!event.ctrlKey)return;
-  const edge=event.key==="ArrowLeft"?"left":event.key==="ArrowRight"?"right":null;
-  if(!edge)return;
-  const win=[...document.querySelectorAll(".window")]
-   .filter(item=>item.isConnected&&getComputedStyle(item).display!=="none")
-   .sort((a,b)=>(Number(b.style.zIndex)||0)-(Number(a.style.zIndex)||0))[0];
-  if(win){event.preventDefault();snapWinconWindow(win,edge);}
- });
-}
 
 function createWindow(options){
 
@@ -1917,12 +1881,10 @@ maxBtn.onclick=()=>{
 
 if(document.body.classList.contains("wincon-aa-no-animation")||document.body.classList.contains("wincon-aa-reduce-motion")){
     win.classList.remove("wincon-aa-geometry-transition");
-    win.classList.remove("snap-left","snap-right");
     win.classList.toggle("maximized");
     return;
 }
 
-win.classList.remove("snap-left","snap-right");
 win.classList.add("wincon-aa-geometry-transition");
 void win.offsetWidth;
 win.classList.toggle("maximized");
@@ -2331,8 +2293,8 @@ onclick="startFactoryReset()">
 
 }
 function startFactoryReset(){
-    if(typeof window.Wincon10AuroraFactoryReset==="function"){
-        return window.Wincon10AuroraFactoryReset();
+    if(typeof window.Wincon10HorizonFactoryReset==="function"){
+        return window.Wincon10HorizonFactoryReset();
     }
     if(!confirm("Winconを完全初期化しますか？"))return;
     localStorage.clear();
@@ -2861,13 +2823,13 @@ ${window.WINCON_PRODUCT_NAME||"Wincon 13 Aurora"}
 
 <b>Version</b>
 <br>
-${window.WINCON_RELEASE_STRING||"Beta 13.0"}
+${window.WINCON_RELEASE_STRING||"Beta 13.0.1"}
 
 <br><br>
 
 <b>Core Service Version</b>
 <br>
-${window.WINCON_VERSION||"13.0"}
+${window.WINCON_VERSION||"13.0.1"}
 
 <br><br>
 
@@ -10203,7 +10165,7 @@ function showWinconNotification(title, message, duration = 3500) {
 
 
 /* =========================================================
-   Wincon 13 Aurora
+   WINCON 13 Aurora
    既存BootScreenとの競合を防止
 ========================================================= */
 
@@ -10219,7 +10181,7 @@ function showWinconNotification(title, message, duration = 3500) {
 
 
 /* =========================================================
-   Wincon 13 Aurora
+   WINCON 13 Aurora
    OOBE / LOGIN / BOOT REDESIGN
    ---------------------------------------------------------
    TV Mode       : existing implementation
@@ -10228,7 +10190,7 @@ function showWinconNotification(title, message, duration = 3500) {
    Core          : do not replace
 ========================================================= */
 
-(function Wincon10AuroraLayer(){
+(function Wincon10HorizonLayer(){
 
 "use strict";
 
@@ -10237,7 +10199,7 @@ function showWinconNotification(title, message, duration = 3500) {
    VERSION
 ========================================================= */
 
-const WINCON10_VERSION = "12";
+const WINCON10_VERSION = "13";
 const WINCON10_CODENAME = "Aurora";
 
 window.Wincon10 =
@@ -10254,7 +10216,7 @@ window.Wincon10.codename =
    STORAGE
 ========================================================= */
 
-const Aurora_KEYS = {
+const Horizon_KEYS = {
 
     oobeCompleted:
         "wincon10_oobe_completed",
@@ -10271,7 +10233,7 @@ const Aurora_KEYS = {
 };
 
 
-const DEFAULT_Aurora_SETTINGS = {
+const DEFAULT_Horizon_SETTINGS = {
 
     language:
         "ja-JP",
@@ -10317,7 +10279,7 @@ function astRead(
     }catch(e){
 
         console.warn(
-            "[Aurora] storage read failed",
+            "[Horizon] storage read failed",
             key,
             e
         );
@@ -10348,7 +10310,7 @@ function astWrite(
     }catch(e){
 
         console.error(
-            "[Aurora] storage write failed",
+            "[Horizon] storage write failed",
             key,
             e
         );
@@ -10364,11 +10326,11 @@ function astWrite(
    SETTINGS
 ========================================================= */
 
-function getAuroraSettings(){
+function getHorizonSettings(){
 
     const saved =
         astRead(
-            Aurora_KEYS.settings,
+            Horizon_KEYS.settings,
             null
         );
 
@@ -10379,21 +10341,21 @@ function getAuroraSettings(){
     ){
 
         astWrite(
-            Aurora_KEYS.settings,
+            Horizon_KEYS.settings,
             {
-                ...DEFAULT_Aurora_SETTINGS
+                ...DEFAULT_Horizon_SETTINGS
             }
         );
 
         return {
-            ...DEFAULT_Aurora_SETTINGS
+            ...DEFAULT_Horizon_SETTINGS
         };
 
     }
 
     return {
 
-        ...DEFAULT_Aurora_SETTINGS,
+        ...DEFAULT_Horizon_SETTINGS,
 
         ...saved
 
@@ -10402,14 +10364,14 @@ function getAuroraSettings(){
 }
 
 
-function saveAuroraSettings(
+function saveHorizonSettings(
     settings
 ){
 
     astWrite(
-        Aurora_KEYS.settings,
+        Horizon_KEYS.settings,
         {
-            ...DEFAULT_Aurora_SETTINGS,
+            ...DEFAULT_Horizon_SETTINGS,
             ...(settings || {})
         }
     );
@@ -10421,56 +10383,56 @@ function saveAuroraSettings(
    USER / SESSION
 ========================================================= */
 
-const Aurora_USERS_KEY="wincon12_users";
-const Aurora_SELECTED_USER_KEY="wincon12_selected_user";
+const HORIZON_USERS_KEY="wincon12_users";
+const HORIZON_SELECTED_USER_KEY="wincon12_selected_user";
 
-function getAuroraUsers(){
-    let users=astRead(Aurora_USERS_KEY,[]);
+function getHorizonUsers(){
+    let users=astRead(HORIZON_USERS_KEY,[]);
     if(!Array.isArray(users))users=[];
-    const legacy=astRead(Aurora_KEYS.user,null);
+    const legacy=astRead(Horizon_KEYS.user,null);
     if(legacy&&legacy.id&&!users.some(u=>u&&u.id===legacy.id)){
         users.push(legacy);
-        astWrite(Aurora_USERS_KEY,users);
+        astWrite(HORIZON_USERS_KEY,users);
     }
     return users.filter(u=>u&&u.id);
 }
 
-function saveAuroraUsers(users){
+function saveHorizonUsers(users){
     const clean=Array.isArray(users)?users.filter(u=>u&&u.id):[];
-    astWrite(Aurora_USERS_KEY,clean);
+    astWrite(HORIZON_USERS_KEY,clean);
     return clean;
 }
 
-function getAuroraUser(){
-    const users=getAuroraUsers();
-    const session=astRead(Aurora_KEYS.session,null);
-    const selectedId=(session&&session.userId)||localStorage.getItem(Aurora_SELECTED_USER_KEY);
+function getHorizonUser(){
+    const users=getHorizonUsers();
+    const session=astRead(Horizon_KEYS.session,null);
+    const selectedId=(session&&session.userId)||localStorage.getItem(HORIZON_SELECTED_USER_KEY);
     if(selectedId){
         const selected=users.find(u=>u.id===selectedId);
         if(selected)return selected;
     }
-    const legacy=astRead(Aurora_KEYS.user,null);
+    const legacy=astRead(Horizon_KEYS.user,null);
     if(legacy&&legacy.id)return users.find(u=>u.id===legacy.id)||legacy;
     return users[0]||null;
 }
 
-function getAuroraSession(){
+function getHorizonSession(){
 
     return astRead(
-        Aurora_KEYS.session,
+        Horizon_KEYS.session,
         null
     );
 
 }
 
 
-function isAuroraLoggedIn(){
+function isHorizonLoggedIn(){
 
     const session =
-        getAuroraSession();
+        getHorizonSession();
 
     const user =
-        getAuroraUser();
+        getHorizonUser();
 
     return !!(
         session &&
@@ -10482,7 +10444,7 @@ function isAuroraLoggedIn(){
 }
 
 
-function createAuroraUser(
+function createHorizonUser(
     username,
     passwordHash,
     extra={}
@@ -10495,28 +10457,28 @@ function createAuroraUser(
         version:1,
         ...(extra||{})
     };
-    const users=getAuroraUsers();
+    const users=getHorizonUsers();
     users.push(user);
-    saveAuroraUsers(users);
-    astWrite(Aurora_KEYS.user,user);
-    try{localStorage.setItem(Aurora_SELECTED_USER_KEY,user.id);}catch(_){}
+    saveHorizonUsers(users);
+    astWrite(Horizon_KEYS.user,user);
+    try{localStorage.setItem(HORIZON_SELECTED_USER_KEY,user.id);}catch(_){}
     return user;
 }
 
-function updateAuroraUser(patch){
-    const user=getAuroraUser();
+function updateHorizonUser(patch){
+    const user=getHorizonUser();
     if(!user)return null;
     const updated={...user,...(patch||{}),id:user.id};
-    const users=getAuroraUsers();
+    const users=getHorizonUsers();
     const index=users.findIndex(u=>u.id===user.id);
     if(index>=0)users[index]=updated;else users.push(updated);
-    saveAuroraUsers(users);
-    astWrite(Aurora_KEYS.user,updated);
+    saveHorizonUsers(users);
+    astWrite(Horizon_KEYS.user,updated);
     return updated;
 }
 
 
-function loginAurora(
+function loginHorizon(
     user
 ){
 
@@ -10525,7 +10487,7 @@ function loginAurora(
     }
 
     astWrite(
-        Aurora_KEYS.session,
+        Horizon_KEYS.session,
         {
             userId:user.id,
             loginAt:new Date().toISOString()
@@ -10533,8 +10495,8 @@ function loginAurora(
     );
     try{window.__WINCON12_ACTIVATE_STORAGE_SCOPE__?.(user.id);sessionStorage.setItem('wincon12_storage_scope',user.id);}catch(_){}
     try{
-        localStorage.setItem(Aurora_SELECTED_USER_KEY,user.id);
-        astWrite(Aurora_KEYS.user,user);
+        localStorage.setItem(HORIZON_SELECTED_USER_KEY,user.id);
+        astWrite(Horizon_KEYS.user,user);
     }catch(_){}
     // Kiosk entry is triggered from the actual authenticated login write,
     // rather than depending on a chain of replaceable UI callbacks.
@@ -10552,19 +10514,19 @@ function loginAurora(
 }
 
 
-function logoutAurora(){
+function logoutHorizon(){
 
     try{sessionStorage.removeItem('wincon12_storage_scope');}catch(_){}
     try{
 
         localStorage.removeItem(
-            Aurora_KEYS.session
+            Horizon_KEYS.session
         );
 
     }catch(e){
 
         console.warn(
-            "[Aurora] logout failed",
+            "[Horizon] logout failed",
             e
         );
 
@@ -10766,7 +10728,7 @@ async function verifyPassword(
     }catch(e){
 
         console.error(
-            "[Aurora] password verification failed",
+            "[Horizon] password verification failed",
             e
         );
 
@@ -10781,7 +10743,7 @@ async function verifyPassword(
    HTML ESCAPE
 ========================================================= */
 
-function escapeAuroraHTML(
+function escapeHorizonHTML(
     value
 ){
 
@@ -10816,11 +10778,11 @@ function escapeAuroraHTML(
    CSS
 ========================================================= */
 
-function installAuroraCSS(){
+function installHorizonCSS(){
 
     if(
         document.getElementById(
-            "wincon10AuroraCSS"
+            "wincon10HorizonCSS"
         )
     ){
 
@@ -10835,13 +10797,13 @@ function installAuroraCSS(){
         );
 
     style.id =
-        "wincon10AuroraCSS";
+        "wincon10HorizonCSS";
 
 
     style.textContent = `
 
 /* =====================================================
-   Aurora BOOT
+   Horizon BOOT
 ===================================================== */
 
 #wincon10BootOverlay{
@@ -11231,7 +11193,7 @@ body.wincon10-oobe-isolated #winconSystemWindowLayer .wincon-system-window{
 
 
 
-/* Wincon 13.2 Patch 1 - macOS-inspired lock screen */
+/* Wincon 13.0.1 Beta - macOS-inspired lock screen */
 #wincon10LoginOverlay{
     position:fixed !important;inset:0 !important;z-index:2147483001 !important;
     display:flex !important;flex-direction:column !important;justify-content:space-between !important;
@@ -11637,7 +11599,7 @@ body.wincon10-oobe-isolated
 }
 
 
-/* OOBE Aurora redesign styles */
+/* OOBE Horizon redesign styles */
 (function(){const st=document.createElement("style");st.textContent=`
 .w12-oobe-welcome,.w12-oobe-wait{min-height:340px;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:20px;box-sizing:border-box}
 .w12-oobe-welcome-logo{font-size:76px;filter:drop-shadow(0 10px 20px #0005);animation:w12OobeFloat 2.4s ease-in-out infinite}
@@ -11747,8 +11709,8 @@ const WINCON_APP_NAME_TRANSLATIONS = {
     "wincon-intelligence": ["Wincon Intelligence", "Wincon Intelligence", "Wincon 智能助手", "Wincon 智慧助理", "Wincon 인텔리전스", "ذكاء Wincon"],
     "user-config": ["ユーザーコンフィグ", "User Configuration", "用户配置", "使用者設定", "사용자 구성", "إعدادات المستخدم"],
     camera: ["カメラ", "Camera", "相机", "相機", "카메라", "الكاميرا"],
-    "Aurora-directory": ["Aurora Directory", "Aurora Directory", "Aurora 文件管理器", "Aurora 檔案管理器", "Aurora 디렉터리", "مستكشف Aurora"],
-    "Aurora-note": ["Aurora Note", "Aurora Note", "Aurora 便笺", "Aurora 便箋", "Aurora 메모", "ملاحظات Aurora"],
+    "horizon-directory": ["Horizon Directory", "Horizon Directory", "Horizon 文件管理器", "Horizon 檔案管理器", "Horizon 디렉터리", "مستكشف Horizon"],
+    "horizon-note": ["Horizon Note", "Horizon Note", "Horizon 便笺", "Horizon 便箋", "Horizon 메모", "ملاحظات Horizon"],
     "miniapps-builder": ["Wincon WIC Builder", "Wincon WIC Builder", "Wincon WIC 构建器", "Wincon WIC 建置工具", "Wincon WIC 빌더", "منشئ Wincon WIC"],
     "miniapps-utility": ["Wincon Mini Apps Utility", "Wincon Mini Apps Utility", "Wincon Mini Apps 工具", "Wincon Mini Apps 工具程式", "Wincon Mini Apps 유틸리티", "أدوات تطبيقات Wincon المصغّرة"],
     "media-player": ["Media Player", "Media Player", "媒体播放器", "媒體播放器", "미디어 플레이어", "مشغل الوسائط"]
@@ -12438,10 +12400,10 @@ const WINCON_EXTRA_TEXT = {
 };
 
 function winconT(key) {
-    const localeIndex = WINCON_APP_NAME_LOCALES.indexOf(getAuroraSettings().language || "ja-JP");
+    const localeIndex = WINCON_APP_NAME_LOCALES.indexOf(getHorizonSettings().language || "ja-JP");
     const extra = WINCON_EXTRA_TEXT[key];
     if (extra) return extra[localeIndex] || extra[0];
-    const language = getAuroraSettings().language || "ja-JP";
+    const language = getHorizonSettings().language || "ja-JP";
     return WINCON_I18N[language]?.[key] || WINCON_I18N["ja-JP"][key] || key;
 }
 // Expose the translator to later isolated feature scripts.
@@ -12449,8 +12411,8 @@ window.winconT = winconT;
 
 function applyWinconLanguage(language) {
     const code = WINCON_LANGUAGES.some(item => item.code === language) ? language : "ja-JP";
-    const settings = getAuroraSettings();
-    if (settings.language !== code) saveAuroraSettings({ ...settings, language: code });
+    const settings = getHorizonSettings();
+    if (settings.language !== code) saveHorizonSettings({ ...settings, language: code });
     document.documentElement.lang = code;
     document.documentElement.dir = code === "ar" ? "rtl" : "ltr";
     document.body.classList.toggle("wincon-rtl", code === "ar");
@@ -12486,6 +12448,8 @@ function applyWinconLanguage(language) {
         if (rawTitle && titleNode) titleNode.textContent = window.WinconWindowTitle?.(rawTitle) || rawTitle;
     });
     window.dispatchEvent(new Event("wincon:languagechange"));
+    // Keep the lock/login screen in sync even if another script replaces its event handler.
+    try { window.__WINCON12_LOGIN_LANGUAGE_REFRESH__?.(); } catch (error) { console.warn("[Wincon i18n] login refresh failed", error); }
     return code;
 }
 
@@ -12493,7 +12457,7 @@ window.WinconI18n = {
     languages: WINCON_LANGUAGES,
     t: winconT,
     set: applyWinconLanguage,
-    get: () => getAuroraSettings().language || "ja-JP",
+    get: () => getHorizonSettings().language || "ja-JP",
     localizeBuiltinWindow,
     localizeBuiltinWindowText,
     translateText: value => {
@@ -12627,7 +12591,7 @@ const OOBE_TOTAL_STEPS =
 let oobeData = {
 
     language:
-        getAuroraSettings().language || "ja-JP",
+        getHorizonSettings().language || "ja-JP",
 
     notifications:
         true,
@@ -12657,7 +12621,7 @@ let oobeData = {
    OOBE ISOLATION
 ========================================================= */
 
-function enterAuroraIsolation(){
+function enterHorizonIsolation(){
 
     document.body.classList.add(
         "wincon10-oobe-isolated"
@@ -12666,7 +12630,7 @@ function enterAuroraIsolation(){
 }
 
 
-function leaveAuroraIsolation(){
+function leaveHorizonIsolation(){
 
     document.body.classList.remove(
         "wincon10-oobe-isolated"
@@ -12679,16 +12643,16 @@ function leaveAuroraIsolation(){
    OOBE WINDOW
 ========================================================= */
 
-function openAuroraOOBE(
+function openHorizonOOBE(
     isolated = false
 ){
 
-    installAuroraCSS();
+    installHorizonCSS();
 
 
     if(isolated){
 
-        enterAuroraIsolation();
+        enterHorizonIsolation();
 
     }
 
@@ -12698,7 +12662,7 @@ function openAuroraOOBE(
 
 
     const settings =
-        getAuroraSettings();
+        getHorizonSettings();
 
 
     oobeData = {
@@ -12734,17 +12698,17 @@ function openAuroraOOBE(
 
     };
 
-    const existingUser = getAuroraUser();
+    const existingUser = getHorizonUser();
     if(existingUser){
         oobeData.username = existingUser.name || "";
         oobeData.icon = existingUser.icon || null;
     }
 
-    oobeRepairMode = !!astRead(Aurora_KEYS.oobeCompleted, false);
+    oobeRepairMode = !!astRead(Horizon_KEYS.oobeCompleted, false);
     oobeFlow = ["welcome","language","transfer","user","apps","password", ...(WINCON_TERMS_BYPASS ? [] : ["terms"]),"waiting","restart"];
     if(oobeRepairMode){
         const missing = ["welcome"];
-        const savedSettings = astRead(Aurora_KEYS.settings, null);
+        const savedSettings = astRead(Horizon_KEYS.settings, null);
         if(!savedSettings || !savedSettings.language) missing.push("language");
         let hasExistingMenuData=false;
         try{const storedMenu=JSON.parse(localStorage.getItem("winconMenuItems")||"[]");hasExistingMenuData=Array.isArray(storedMenu)&&storedMenu.length>0;}catch(_){}
@@ -12871,7 +12835,7 @@ function openAuroraOOBE(
 
 
     setTimeout(
-        setupAuroraOOBEEvents,
+        setupHorizonOOBEEvents,
         50
     );
 
@@ -12949,7 +12913,7 @@ async function loadOOBETerms() {
     }
 }
 
-function renderAuroraOOBEStep(){
+function renderHorizonOOBEStep(){
     const main=document.getElementById("wincon10OOBEMain");
     const progress=document.getElementById("wincon10OOBEProgress");
     const back=document.getElementById("wincon10OOBEBack");
@@ -12971,14 +12935,14 @@ function renderAuroraOOBEStep(){
       case "language": {
         const flags = ["🇯🇵","🇺🇸","🇨🇳","🇹🇼","🇰🇷","🇸🇦"];
         const selectedLanguageIndex=Math.max(0,WINCON_LANGUAGES.findIndex(item=>item.code===oobeData.language));
-        html=`<div class="w12-oobe-language-grid w12-oobe-language-grid-symbols" role="group" aria-label="${winconT("displayLanguage")}">${WINCON_LANGUAGES.map((item,index)=>`<button type="button" class="w12-oobe-language-choice" data-language="${item.code}" title="${escapeAuroraHTML(item.name)}" aria-label="${escapeAuroraHTML(item.name)}" aria-pressed="${item.code===oobeData.language}"><span class="w12-oobe-language-icon" aria-hidden="true">${flags[index]}</span></button>`).join("")}</div><p id="w12OobeSelectedLanguage" class="w12-oobe-language-selected" aria-live="polite">${escapeAuroraHTML(WINCON_LANGUAGES.find(item=>item.code===oobeData.language)?.name||"")}</p><p class="w12-oobe-language-beta-note">${escapeAuroraHTML(WINCON_OOBE_LANGUAGE_BETA_NOTICE[selectedLanguageIndex])}</p>`;
+        html=`<div class="w12-oobe-language-grid w12-oobe-language-grid-symbols" role="group" aria-label="${winconT("displayLanguage")}">${WINCON_LANGUAGES.map((item,index)=>`<button type="button" class="w12-oobe-language-choice" data-language="${item.code}" title="${escapeHorizonHTML(item.name)}" aria-label="${escapeHorizonHTML(item.name)}" aria-pressed="${item.code===oobeData.language}"><span class="w12-oobe-language-icon" aria-hidden="true">${flags[index]}</span></button>`).join("")}</div><p id="w12OobeSelectedLanguage" class="w12-oobe-language-selected" aria-live="polite">${escapeHorizonHTML(WINCON_LANGUAGES.find(item=>item.code===oobeData.language)?.name||"")}</p><p class="w12-oobe-language-beta-note">${escapeHorizonHTML(WINCON_OOBE_LANGUAGE_BETA_NOTICE[selectedLanguageIndex])}</p>`;
         break;
       }
       case "transfer":
         html=`<h1 class="wincon10-oobe-title">${winconT("transfer")}</h1><p class="wincon10-oobe-description">${winconT("transferDescription")}</p><div class="w12-oobe-choice-row"><div><button type="button" class="wincon10-oobe-option w12-oobe-choice-icon" id="w12OobeTransferYes" title="${winconT("transferYes")}" aria-label="${winconT("transferYes")}">📦</button><p class="w12-oobe-muted">${winconT("transferYesDescription")}</p></div><div><button type="button" class="wincon10-oobe-option selected w12-oobe-choice-icon" id="w12OobeTransferNo" title="${winconT("transferNo")}" aria-label="${winconT("transferNo")}">⏭️</button><p class="w12-oobe-muted">${winconT("transferNo")}</p></div></div>`;
         break;
       case "user":
-        html=`<h1 class="wincon10-oobe-title">${winconT("user")}</h1><p class="wincon10-oobe-description">${winconT("userDescription")}</p><div class="wincon10-oobe-avatar-preview" id="wincon10OOBEAvatarPreview">${oobeData.icon?`<img src="${oobeData.icon}" alt="">`:"👤"}</div><label class="wincon10-oobe-label">${winconT("userIcon")}</label><input type="file" id="wincon10Icon" accept="image/png,image/jpeg,image/webp,image/gif"><label class="wincon10-oobe-label">${winconT("username")}</label><input id="wincon10Username" class="wincon10-oobe-input" autocomplete="username" placeholder="${winconT("username")}" value="${escapeAuroraHTML(oobeData.username||"")}">`;
+        html=`<h1 class="wincon10-oobe-title">${winconT("user")}</h1><p class="wincon10-oobe-description">${winconT("userDescription")}</p><div class="wincon10-oobe-avatar-preview" id="wincon10OOBEAvatarPreview">${oobeData.icon?`<img src="${oobeData.icon}" alt="">`:"👤"}</div><label class="wincon10-oobe-label">${winconT("userIcon")}</label><input type="file" id="wincon10Icon" accept="image/png,image/jpeg,image/webp,image/gif"><label class="wincon10-oobe-label">${winconT("username")}</label><input id="wincon10Username" class="wincon10-oobe-input" autocomplete="username" placeholder="${winconT("username")}" value="${escapeHorizonHTML(oobeData.username||"")}">`;
         break;
       case "apps":
         html=`<h1 class="wincon10-oobe-title">${winconT("apps")}</h1><p class="wincon10-oobe-description">${winconT("appsDescription")}</p><button type="button" class="wincon10-oobe-button secondary" id="w12OobeOpenModuleCenter" style="margin:0 0 10px">${winconT("openModuleCenter")}</button><div id="w12OobeAppsList" class="w12-oobe-apps-list">${winconT("oobeLoadingApps")}</div>`;
@@ -12996,14 +12960,14 @@ function renderAuroraOOBEStep(){
         html=`<div class="w12-oobe-wait"><div class="w12-oobe-spinner"></div><h1 class="wincon10-oobe-title">${winconT("waiting")}</h1><p class="wincon10-oobe-description">${winconT("setup")}</p><div class="w12-oobe-progress"><i id="w12OobeWaitBar"></i></div><p id="w12OobeWaitText" class="w12-oobe-muted">${winconT("waiting")}...</p></div>`;
         if(oobeWaitTimer)clearInterval(oobeWaitTimer);
         let n=0;const labels=["oobeWaitUser","oobeWaitApps","oobeWaitSave","oobeWaitBoot"].map(winconT);
-        oobeWaitTimer=setInterval(()=>{n++;const bar=document.getElementById("w12OobeWaitBar");const txt=document.getElementById("w12OobeWaitText");if(bar)bar.style.width=Math.min(100,n*25)+"%";if(txt)txt.textContent=labels[Math.min(n-1,labels.length-1)];if(n>=4){clearInterval(oobeWaitTimer);oobeWaitTimer=null;oobeStep=Math.min(oobeStep+1,oobeFlow.length-1);renderAuroraOOBEStep();}},850);
+        oobeWaitTimer=setInterval(()=>{n++;const bar=document.getElementById("w12OobeWaitBar");const txt=document.getElementById("w12OobeWaitText");if(bar)bar.style.width=Math.min(100,n*25)+"%";if(txt)txt.textContent=labels[Math.min(n-1,labels.length-1)];if(n>=4){clearInterval(oobeWaitTimer);oobeWaitTimer=null;oobeStep=Math.min(oobeStep+1,oobeFlow.length-1);renderHorizonOOBEStep();}},850);
         break;
       case "restart":
         html=`<div class="w12-oobe-wait"><div class="w12-oobe-restart-icon">↻</div><h1 class="wincon10-oobe-title">${winconT("restart")}</h1><p class="wincon10-oobe-description">${winconT("restartDescription")}</p></div>`;
         break;
     }
     main.innerHTML=html;
-    setupAuroraOOBEStepEvents();
+    setupHorizonOOBEStepEvents();
     main.classList.toggle("w12-oobe-language-undetermined", oobeStep <= 1);
     if(step==="terms")loadOOBETerms();
     if(step==="welcome"){
@@ -13077,7 +13041,7 @@ async function loadOOBEDefaultApps(){
    OOBE STEP EVENTS
 ========================================================= */
 
-function setupAuroraOOBEStepEvents(){
+function setupHorizonOOBEStepEvents(){
  const step=oobeFlow[oobeStep];
  const openOobeModuleCenter=document.getElementById("w12OobeOpenModuleCenter");
  if(openOobeModuleCenter)openOobeModuleCenter.onclick=()=>{
@@ -13089,7 +13053,7 @@ function setupAuroraOOBEStepEvents(){
  document.querySelectorAll(".w12-oobe-language-choice").forEach(button=>button.addEventListener("click",()=>{
   const language=button.dataset.language;if(!WINCON_LANGUAGES.some(item=>item.code===language))return;
   oobeData.language=language;applyWinconLanguage(language);
-  renderAuroraOOBEStep();
+  renderHorizonOOBEStep();
  }));
  const transferYes=document.getElementById("w12OobeTransferYes");const transferNo=document.getElementById("w12OobeTransferNo");
  if(transferYes)transferYes.onclick=()=>{oobeData.transferChoice="transfer";transferYes.classList.add("selected");transferNo?.classList.remove("selected");try{const openTransfer=window.winconDataTransfer?.open||(typeof openTransferApp==="function"?openTransferApp:null);if(typeof openTransfer==="function")openTransfer();else throw new Error("Wincon お引越しを初期化できませんでした。");}catch(e){console.warn("[OOBE] transfer app could not open",e);alert(winconT("oobeTransferFailed")+"\n"+(e?.message||e));}};
@@ -13102,15 +13066,15 @@ function setupAuroraOOBEStepEvents(){
  const termsRetry=document.getElementById("w12OobeTermsRetry");
  if(termsRetry)termsRetry.onclick=loadOOBETerms;
  const back=document.getElementById("wincon10OOBEBack");const next=document.getElementById("wincon10OOBENext");
- if(back)back.onclick=()=>{if(oobeStep>0){if(oobeWaitTimer){clearInterval(oobeWaitTimer);oobeWaitTimer=null;}oobeStep--;renderAuroraOOBEStep();}};
- if(next)next.onclick=async()=>{if(!validateAuroraOOBEStep())return;if(oobeFlow[oobeStep]==="restart"){await finishAuroraOOBE();return;}if(oobeFlow[oobeStep]==="waiting")return;oobeStep=Math.min(oobeStep+1,oobeFlow.length-1);renderAuroraOOBEStep();};
+ if(back)back.onclick=()=>{if(oobeStep>0){if(oobeWaitTimer){clearInterval(oobeWaitTimer);oobeWaitTimer=null;}oobeStep--;renderHorizonOOBEStep();}};
+ if(next)next.onclick=async()=>{if(!validateHorizonOOBEStep())return;if(oobeFlow[oobeStep]==="restart"){await finishHorizonOOBE();return;}if(oobeFlow[oobeStep]==="waiting")return;oobeStep=Math.min(oobeStep+1,oobeFlow.length-1);renderHorizonOOBEStep();};
 }
 
 /* =========================================================
    OOBE VALIDATION
 ========================================================= */
 
-function validateAuroraOOBEStep(){
+function validateHorizonOOBEStep(){
  const step=oobeFlow[oobeStep];
  if(step==="user"){
   const username=String(oobeData.username||"").trim();
@@ -13136,15 +13100,15 @@ function validateAuroraOOBEStep(){
    OOBE EVENTS
 ========================================================= */
 
-function setupAuroraOOBEEvents(){
- renderAuroraOOBEStep();
+function setupHorizonOOBEEvents(){
+ renderHorizonOOBEStep();
 }
 
 /* =========================================================
    PASSKEY
 ========================================================= */
 
-async function tryCreateAuroraPasskey(
+async function tryCreateHorizonPasskey(
     user
 ){
 
@@ -13253,7 +13217,7 @@ async function tryCreateAuroraPasskey(
 
 
         const updated =
-            updateAuroraUser({
+            updateHorizonUser({
 
                 passkey:
                     true,
@@ -13275,7 +13239,7 @@ async function tryCreateAuroraPasskey(
     }catch(e){
 
         console.warn(
-            "[Aurora] Passkey setup unavailable or cancelled",
+            "[Horizon] Passkey setup unavailable or cancelled",
             e
         );
 
@@ -13290,24 +13254,24 @@ async function tryCreateAuroraPasskey(
    OOBE FINISH
 ========================================================= */
 
-async function finishAuroraOOBE(){
+async function finishHorizonOOBE(){
  if(oobeWaitTimer){clearInterval(oobeWaitTimer);oobeWaitTimer=null;}
  const main=document.getElementById("wincon10OOBEMain");if(main)main.innerHTML=`<div class="w12-oobe-wait"><div class="w12-oobe-spinner"></div><h2>${winconT("oobeSaving")}</h2><p>${winconT("oobeRestartPreparing")}</p></div>`;
  const next=document.getElementById("wincon10OOBENext");if(next)next.disabled=true;
  try{
   let passwordHash;
-  const existing=getAuroraUser();
+  const existing=getHorizonUser();
   if(oobeFlow.includes("password")){
    if(oobeData.passwordSkip)passwordHash=null;
    else if(oobeData.password)passwordHash=await createPasswordRecord(oobeData.password);
   }else if(existing)passwordHash=existing.passwordHash;
   let user=existing;
-  if(!user){user=createAuroraUser(oobeData.username,passwordHash);}
+  if(!user){user=createHorizonUser(oobeData.username,passwordHash);}
   else{
-   const patch={};if(oobeFlow.includes("user"))patch.name=oobeData.username;if(oobeFlow.includes("password"))patch.passwordHash=passwordHash;user=updateAuroraUser(patch)||user;
+   const patch={};if(oobeFlow.includes("user"))patch.name=oobeData.username;if(oobeFlow.includes("password"))patch.passwordHash=passwordHash;user=updateHorizonUser(patch)||user;
   }
-  if(oobeData.icon)user=updateAuroraUser({icon:oobeData.icon})||user;
-  saveAuroraSettings({...getAuroraSettings(),language:oobeData.language||"ja-JP"});
+  if(oobeData.icon)user=updateHorizonUser({icon:oobeData.icon})||user;
+  saveHorizonSettings({...getHorizonSettings(),language:oobeData.language||"ja-JP"});
   if(oobeFlow.includes("terms")){
    if(!oobeData.termsAccepted||!oobeTermsDocument)throw new Error(winconT("termsRequired"));
    localStorage.setItem(WINCON_TERMS_CONSENT_KEY,JSON.stringify({
@@ -13327,31 +13291,31 @@ async function finishAuroraOOBE(){
   localStorage.setItem("winconMenuItems",JSON.stringify(menuItems));
   localStorage.setItem("wincon12_oobe_defaults","1");
   localStorage.setItem("wincon12_oobe_password_configured","1");
-  astWrite(Aurora_KEYS.oobeCompleted,true);
+  astWrite(Horizon_KEYS.oobeCompleted,true);
   astWrite("wincon12_oobe_schema",2);
-  loginAurora(user);
-  leaveAuroraIsolation();
+  loginHorizon(user);
+  leaveHorizonIsolation();
   if(oobeWindow){oobeWindow.remove();oobeWindow=null;}
   setTimeout(()=>{if(typeof window.restartSystem==="function")window.restartSystem();else location.reload();},900);
- }catch(error){console.error("[OOBE] setup failed",error);if(main)main.innerHTML=`<h2>${winconT("oobeSetupFailed")}</h2><p>${escapeAuroraHTML(error.message||String(error))}</p>`;if(next){next.disabled=false;next.textContent=winconT("oobeRetry");}}
+ }catch(error){console.error("[OOBE] setup failed",error);if(main)main.innerHTML=`<h2>${winconT("oobeSetupFailed")}</h2><p>${escapeHorizonHTML(error.message||String(error))}</p>`;if(next){next.disabled=false;next.textContent=winconT("oobeRetry");}}
 }
 
 /* =========================================================
    LOGIN
 ========================================================= */
 
-function showAuroraLogin(){
-    installAuroraCSS();
+function showHorizonLogin(){
+    installHorizonCSS();
     document.getElementById("wincon10LoginOverlay")?.remove();
-    logoutAurora();
+    logoutHorizon();
 
-    const users=getAuroraUsers();
+    const users=getHorizonUsers();
     if(!users.length){
-        startAuroraDesktop();
+        startHorizonDesktop();
         return;
     }
 
-    let selectedId=localStorage.getItem(Aurora_SELECTED_USER_KEY)||users[0].id;
+    let selectedId=localStorage.getItem(HORIZON_SELECTED_USER_KEY)||users[0].id;
     if(!users.some(u=>u.id===selectedId))selectedId=users[0].id;
 
     const overlay=document.createElement("div");
@@ -13360,7 +13324,7 @@ function showAuroraLogin(){
 
     const render=()=>{
         const selected=users.find(u=>u.id===selectedId)||users[0];
-        try{localStorage.setItem(Aurora_SELECTED_USER_KEY,selected.id);}catch(_){}
+        try{localStorage.setItem(HORIZON_SELECTED_USER_KEY,selected.id);}catch(_){}
         const wallpaper=selected.wallpaper||"";
         const desktopElement=document.getElementById("desktop");
         const desktopBackground=desktopElement?getComputedStyle(desktopElement).backgroundImage:"";
@@ -13380,16 +13344,16 @@ function showAuroraLogin(){
             <div class="w12-lock-users">
               <div class="w12-lock-section-title">${winconT("lockUsers")}</div>
               <div class="w12-lock-user-list">
-                ${users.map(u=>`<button type="button" class="w12-lock-user ${u.id===selected.id?"active":""}" data-user-id="${escapeAuroraHTML(u.id)}">
+                ${users.map(u=>`<button type="button" class="w12-lock-user ${u.id===selected.id?"active":""}" data-user-id="${escapeHorizonHTML(u.id)}">
                   <span class="w12-lock-avatar">${u.icon?`<img src="${u.icon}" alt="">`:"👤"}</span>
-                  <span>${escapeAuroraHTML(u.name||"ユーザー")}</span>
+                  <span>${escapeHorizonHTML(u.name||"ユーザー")}</span>
                 </button>`).join("")}
                 <button type="button" class="w12-lock-user w12-lock-add" id="w12LockAddUser"><span class="w12-lock-avatar">＋</span><span>${winconT("lockAddUser")}</span></button>
               </div>
             </div>
             <div class="w12-lock-login">
               <div class="w12-lock-selected-avatar">${selected.icon?`<img src="${selected.icon}" alt="">`:"👤"}</div>
-              <div class="w12-lock-selected-name">${escapeAuroraHTML(selected.name||"ユーザー")}</div>
+              <div class="w12-lock-selected-name">${escapeHorizonHTML(selected.name||"ユーザー")}</div>
               ${selected.passwordHash?`<input id="wincon10LoginPassword" class="wincon10-login-input" type="password" placeholder="${winconT("lockPassword")}" aria-label="${winconT("lockPassword")}" autocomplete="current-password">`:""}
               <button id="wincon10LoginButton" class="wincon10-login-button">${winconT("lockLogin")}</button>
               <div id="wincon10LoginError" class="wincon10-login-error" role="status"></div>
@@ -13405,9 +13369,13 @@ function showAuroraLogin(){
         const dateEl=overlay.querySelector("#w12LockDate");
         const updateClock=()=>{
             const now=new Date();
-            const language=window.WinconI18n?.get?.()||"ja-JP";
-            if(timeEl)timeEl.textContent=now.toLocaleTimeString(language,{hour:"2-digit",minute:"2-digit"});
-            if(dateEl)dateEl.textContent=now.toLocaleDateString(language,{year:"numeric",month:"long",day:"numeric",weekday:"long"});
+            const allowedLocales=["ja-JP","en-US","zh-CN","zh-TW","ko-KR","ar"];
+            const savedLanguage=getHorizonSettings()?.language;
+            const activeLanguage=window.WinconI18n?.get?.();
+            const language=allowedLocales.includes(activeLanguage)?activeLanguage:(allowedLocales.includes(savedLanguage)?savedLanguage:(document.documentElement.lang||"ja-JP"));
+            document.documentElement.lang=language;
+            if(timeEl)timeEl.textContent=new Intl.DateTimeFormat(language,{hour:"2-digit",minute:"2-digit"}).format(now);
+            if(dateEl)dateEl.textContent=new Intl.DateTimeFormat(language,{year:"numeric",month:"long",day:"numeric",weekday:"long"}).format(now);
         };
         updateClock();
         if(window.__WINCON12_LOCK_CLOCK__)clearInterval(window.__WINCON12_LOCK_CLOCK__);
@@ -13435,8 +13403,8 @@ function showAuroraLogin(){
                 }
             }
             window.removeEventListener("wincon:languagechange", rerenderLoginOnLanguageChange);
-            loginAurora(current);
-            continueAuroraAfterLogin();
+            loginHorizon(current);
+            continueHorizonAfterLogin();
         };
         const loginButton = overlay.querySelector("#wincon10LoginButton");
         loginButton.addEventListener("pointerdown", () => {
@@ -13447,31 +13415,35 @@ function showAuroraLogin(){
         });
         loginButton.onclick=login;
         password?.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();login();}});
-        overlay.querySelector("#wincon12GuestButton").onclick=()=>startAuroraGuestSession();
-        overlay.querySelector("#w12LockShutdown").onclick=()=>window.Wincon10AuroraShutdown();
-        overlay.querySelector("#w12LockRestart").onclick=()=>window.Wincon10AuroraRestart();
-        overlay.querySelector("#w12LockReset").onclick=()=>window.Wincon10AuroraFactoryReset();
-        overlay.querySelector("#w12LockAddUser").onclick=()=>openAuroraAddUserMini();
+        overlay.querySelector("#wincon12GuestButton").onclick=()=>startHorizonGuestSession();
+        overlay.querySelector("#w12LockShutdown").onclick=()=>window.Wincon10HorizonShutdown();
+        overlay.querySelector("#w12LockRestart").onclick=()=>window.Wincon10HorizonRestart();
+        overlay.querySelector("#w12LockReset").onclick=()=>window.Wincon10HorizonFactoryReset();
+        overlay.querySelector("#w12LockAddUser").onclick=()=>openHorizonAddUserMini();
         if(password)setTimeout(()=>password.focus(),100);
     };
     const rerenderLoginOnLanguageChange=()=>{
         if(overlay.isConnected)render();
-        else window.removeEventListener("wincon:languagechange",rerenderLoginOnLanguageChange);
+        else {
+            window.removeEventListener("wincon:languagechange",rerenderLoginOnLanguageChange);
+            if(window.__WINCON12_LOGIN_LANGUAGE_REFRESH__===rerenderLoginOnLanguageChange)window.__WINCON12_LOGIN_LANGUAGE_REFRESH__=null;
+        }
     };
+    window.__WINCON12_LOGIN_LANGUAGE_REFRESH__=rerenderLoginOnLanguageChange;
     window.addEventListener("wincon:languagechange",rerenderLoginOnLanguageChange);
     render();
 }
 
 // Expose a safe lock action for the Start menu and power options.
 window.Wincon12LockScreen=function(){
-    try{logoutAurora();}catch(error){console.warn('[Aurora] logout before lock failed',error);}
-    try{showAuroraLogin();}catch(error){console.error('[Aurora] lock screen failed',error);alert(winconT("lockScreenFailed"));}
+    try{logoutHorizon();}catch(error){console.warn('[Horizon] logout before lock failed',error);}
+    try{showHorizonLogin();}catch(error){console.error('[Horizon] lock screen failed',error);alert(winconT("lockScreenFailed"));}
 };
 
 /* =========================================================
    GUEST SESSION (temporary localStorage sandbox)
 ========================================================= */
-function startAuroraGuestSession(){
+function startHorizonGuestSession(){
  try{
   const guestScope='guest_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,7);
   sessionStorage.setItem('wincon12_storage_scope',guestScope);
@@ -13490,20 +13462,20 @@ function startAuroraGuestSession(){
    DESKTOP
 ========================================================= */
 
-function continueAuroraAfterLogin(){
+function continueHorizonAfterLogin(){
  if(window.__WINCON12_LOCK_CLOCK__){clearInterval(window.__WINCON12_LOCK_CLOCK__);window.__WINCON12_LOCK_CLOCK__=null;}
  const overlay=document.getElementById("wincon10LoginOverlay");if(overlay)overlay.remove();
- startAuroraDesktop();
+ startHorizonDesktop();
  if(!window.__WINCON12_GUEST_SESSION__&&!localStorage.getItem("wincon12_first_welcome_shown")){
   localStorage.setItem("wincon12_first_welcome_shown","1");
   setTimeout(()=>{try{createWindow({title:"Winconへようこそ",icon:"🪟",width:520,height:270,content:'<div style="padding:26px;text-align:center"><div style="font-size:42px">🪟</div><h2>Wincon へようこそ</h2><p>セットアップが完了しました。Winconをお楽しみください。</p><p style="opacity:.65;font-size:12px">Wincon 13 Aurora</p></div>'});}catch(e){console.warn(e);}},450);
  }
 }
 
-function startAuroraDesktop(){
+function startHorizonDesktop(){
 
     const settings =
-        getAuroraSettings();
+        getHorizonSettings();
 
 
     if(
@@ -13543,10 +13515,10 @@ function startAuroraDesktop(){
 
 
 /* =========================================================
-   Wincon 13.2 Patch 1 - Multi-user management
+   Wincon 13.0.1 Beta - Multi-user management
 ========================================================= */
 
-function readAuroraImage(file,maxWidth=1280,maxHeight=720){
+function readHorizonImage(file,maxWidth=1280,maxHeight=720){
     return new Promise((resolve,reject)=>{
         if(!file){resolve(null);return;}
         const reader=new FileReader();
@@ -13569,7 +13541,7 @@ function readAuroraImage(file,maxWidth=1280,maxHeight=720){
     });
 }
 
-function openAuroraAddUserMini(){
+function openHorizonAddUserMini(){
     const content=`
       <div style="padding:4px 2px">
         <h2 style="margin-bottom:8px">ユーザーを追加</h2>
@@ -13589,7 +13561,7 @@ function openAuroraAddUserMini(){
     kioskCheck.onchange=()=>{kioskWrap.hidden=!kioskCheck.checked;if(kioskCheck.checked)fillKioskApps();};
     let iconData=null;
     file.onchange=async()=>{
-        try{iconData=await readAuroraImage(file.files?.[0],512,512);win.querySelector("#w12MiniPreview").innerHTML=iconData?`<img src="${iconData}" style="width:100%;height:100%;object-fit:cover">`:"👤";}
+        try{iconData=await readHorizonImage(file.files?.[0],512,512);win.querySelector("#w12MiniPreview").innerHTML=iconData?`<img src="${iconData}" style="width:100%;height:100%;object-fit:cover">`:"👤";}
         catch(e){win.querySelector("#w12MiniError").textContent=e.message;}
     };
     win.querySelector("#w12MiniCreate").onclick=async()=>{
@@ -13597,22 +13569,22 @@ function openAuroraAddUserMini(){
         const password=win.querySelector("#w12MiniPassword").value;
         const error=win.querySelector("#w12MiniError");
         if(!name){error.textContent="ユーザーネームを入力してください。";return;}
-        if(getAuroraUsers().some(u=>u.name.toLocaleLowerCase()===name.toLocaleLowerCase())){error.textContent="同じ名前のユーザーが既に存在します。";return;}
+        if(getHorizonUsers().some(u=>u.name.toLocaleLowerCase()===name.toLocaleLowerCase())){error.textContent="同じ名前のユーザーが既に存在します。";return;}
         const button=win.querySelector("#w12MiniCreate");button.disabled=true;
         try{
             const record=password?await createPasswordRecord(password):null;
-            const user=createAuroraUser(name,record,{icon:iconData||null,kioskMode:!!kioskCheck.checked,kioskAppId:kioskCheck.checked?(kioskSelect.value||null):null});
+            const user=createHorizonUser(name,record,{icon:iconData||null,kioskMode:!!kioskCheck.checked,kioskAppId:kioskCheck.checked?(kioskSelect.value||null):null});
             win.remove();
             if(document.getElementById("wincon10LoginOverlay")){
-                localStorage.setItem(Aurora_SELECTED_USER_KEY,user.id);
-                showAuroraLogin();
+                localStorage.setItem(HORIZON_SELECTED_USER_KEY,user.id);
+                showHorizonLogin();
             }
         }catch(e){error.textContent="ユーザーを作成できませんでした: "+(e.message||e);button.disabled=false;}
     };
 }
 
-function openAuroraUserConfig(){
-    const users=getAuroraUsers();
+function openHorizonUserConfig(){
+    const users=getHorizonUsers();
     const content=`
       <div style="display:grid;grid-template-columns:260px minmax(0,1fr);gap:16px;height:100%;min-height:0">
         <section style="min-width:0;overflow:auto">
@@ -13648,10 +13620,10 @@ function openAuroraUserConfig(){
     const kioskCheck=win.querySelector("#w12UserKiosk"),kioskWrap=win.querySelector("#w12UserKioskAppsWrap"),kioskSelect=win.querySelector("#w12UserKioskApp");
     const fillKioskApps=(selected)=>{const apps=(typeof menuItems!=="undefined"&&Array.isArray(menuItems)?menuItems:[]).filter(a=>a&&a.type!=="user-config"&&a.type!=="recovery");kioskSelect.innerHTML=apps.map(a=>{const id=String(a.appId||a.id||a.title);const opt=document.createElement("option");opt.value=id;opt.textContent=(a.icon||"📦")+" "+(a.title||a.name||a.type||"アプリ");return opt.outerHTML;}).join("");if(selected)kioskSelect.value=selected;};
     kioskCheck.onchange=()=>{kioskWrap.hidden=!kioskCheck.checked;if(kioskCheck.checked)fillKioskApps(kioskSelect.value);};
-    const userById=id=>getAuroraUsers().find(u=>u.id===id)||null;
+    const userById=id=>getHorizonUsers().find(u=>u.id===id)||null;
     const renderList=()=>{
         list.innerHTML="";
-        getAuroraUsers().forEach(user=>{
+        getHorizonUsers().forEach(user=>{
             const button=document.createElement("button");
             button.type="button";button.style.cssText="width:100%;display:flex;align-items:center;gap:10px;padding:10px;margin:0 0 7px;border:1px solid #ffffff22;border-radius:10px;background:"+(user.id===selectedId?"#46566d":"#343b46")+";color:white;text-align:left;cursor:pointer";
             const avatar=document.createElement("span");avatar.style.cssText="width:36px;height:36px;border-radius:50%;overflow:hidden;background:#64748b;display:flex;align-items:center;justify-content:center;flex:none";
@@ -13670,17 +13642,17 @@ function openAuroraUserConfig(){
     };
     win.querySelector("#w12UserNew").onclick=()=>showUser(null);
     win.querySelector("#w12UserIcon").onchange=async e=>{
-        try{iconData=await readAuroraImage(e.target.files?.[0],512,512);preview.innerHTML=iconData?`<img src="${iconData}" style="width:100%;height:100%;object-fit:cover">`:"👤";}
+        try{iconData=await readHorizonImage(e.target.files?.[0],512,512);preview.innerHTML=iconData?`<img src="${iconData}" style="width:100%;height:100%;object-fit:cover">`:"👤";}
         catch(err){error.textContent=err.message;}
     };
     win.querySelector("#w12UserWallpaper").onchange=async e=>{
-        try{wallpaperData=await readAuroraImage(e.target.files?.[0],1600,1000);}
+        try{wallpaperData=await readHorizonImage(e.target.files?.[0],1600,1000);}
         catch(err){error.textContent=err.message;}
     };
     win.querySelector("#w12UserSave").onclick=async()=>{
         const name=nameEl.value.trim(),password=passEl.value;
         if(!name){error.textContent="ユーザーネームを入力してください。";return;}
-        if(getAuroraUsers().some(u=>u.id!==selectedId&&u.name.toLocaleLowerCase()===name.toLocaleLowerCase())){error.textContent="同じ名前のユーザーが既に存在します。";return;}
+        if(getHorizonUsers().some(u=>u.id!==selectedId&&u.name.toLocaleLowerCase()===name.toLocaleLowerCase())){error.textContent="同じ名前のユーザーが既に存在します。";return;}
         const button=win.querySelector("#w12UserSave");button.disabled=true;
         try{
             const old=selectedId?userById(selectedId):null;
@@ -13689,42 +13661,42 @@ function openAuroraUserConfig(){
             if(password)patch.passwordHash=await createPasswordRecord(password);
             else if(win.querySelector("#w12UserPasswordClear").checked)patch.passwordHash=null;
             if(old){
-                const users=getAuroraUsers().map(u=>u.id===old.id?{...u,...patch}:u);
-                saveAuroraUsers(users);
-                if(getAuroraSession()?.userId===old.id)astWrite(Aurora_KEYS.user,{...old,...patch});
+                const users=getHorizonUsers().map(u=>u.id===old.id?{...u,...patch}:u);
+                saveHorizonUsers(users);
+                if(getHorizonSession()?.userId===old.id)astWrite(Horizon_KEYS.user,{...old,...patch});
             }else{
-                const created=createAuroraUser(name,password?await createPasswordRecord(password):null,{icon:iconData||null,wallpaper:wallpaperData||null,kioskMode:!!kioskCheck.checked,kioskAppId:kioskCheck.checked?(kioskSelect.value||null):null});
+                const created=createHorizonUser(name,password?await createPasswordRecord(password):null,{icon:iconData||null,wallpaper:wallpaperData||null,kioskMode:!!kioskCheck.checked,kioskAppId:kioskCheck.checked?(kioskSelect.value||null):null});
                 selectedId=created.id;
             }
-            showUser(userById(selectedId)||getAuroraUsers().find(u=>u.name===name));
+            showUser(userById(selectedId)||getHorizonUsers().find(u=>u.name===name));
             error.style.color="#86efac";error.textContent="保存しました。";
         }catch(err){error.style.color="#fca5a5";error.textContent="保存に失敗しました: "+(err.message||err);}
         finally{button.disabled=false;}
     };
     deleteBtn.onclick=()=>{
         const user=userById(selectedId);if(!user)return;
-        const all=getAuroraUsers();
+        const all=getHorizonUsers();
         if(all.length<=1){error.textContent="最後のユーザーは削除できません。";return;}
         if(!confirm(`「${user.name}」を削除しますか？`))return;
         const remaining=all.filter(u=>u.id!==selectedId);
-        saveAuroraUsers(remaining);
-        if(astRead(Aurora_KEYS.user,null)?.id===selectedId){
-            astWrite(Aurora_KEYS.user,remaining[0]);
+        saveHorizonUsers(remaining);
+        if(astRead(Horizon_KEYS.user,null)?.id===selectedId){
+            astWrite(Horizon_KEYS.user,remaining[0]);
         }
-        if(localStorage.getItem(Aurora_SELECTED_USER_KEY)===selectedId){
-            localStorage.setItem(Aurora_SELECTED_USER_KEY,remaining[0].id);
+        if(localStorage.getItem(HORIZON_SELECTED_USER_KEY)===selectedId){
+            localStorage.setItem(HORIZON_SELECTED_USER_KEY,remaining[0].id);
         }
-        if(getAuroraSession()?.userId===selectedId){
-            logoutAurora();win.remove();showAuroraLogin();return;
+        if(getHorizonSession()?.userId===selectedId){
+            logoutHorizon();win.remove();showHorizonLogin();return;
         }
         selectedId=null;showUser(null);
     };
     showUser(users[0]||null);
 }
 
-window.Wincon12UserConfig=openAuroraUserConfig;
+window.Wincon12UserConfig=openHorizonUserConfig;
 
-function registerAuroraUserConfigModule(){
+function registerHorizonUserConfigModule(){
     if(typeof menuItems==="undefined")return;
     if(!menuItems.some(item=>item&&item.type==="user-config")){
         menuItems.push({title:"ユーザーコンフィグ",icon:"👥",type:"user-config",system:true});
@@ -13737,7 +13709,7 @@ function registerAuroraUserConfigModule(){
    OOBE MODULE REGISTRATION
 ========================================================= */
 
-function registerAuroraOOBEModule(){
+function registerHorizonOOBEModule(){
 
     if(
         typeof menuItems ===
@@ -13801,7 +13773,7 @@ function registerAuroraOOBEModule(){
    OPENAPP HOOK
 ========================================================= */
 
-function installAuroraCommandHook(){
+function installHorizonCommandHook(){
 
     if(
         window.__WINCON10_OOBE_COMMAND_HOOK__
@@ -13872,7 +13844,7 @@ function installAuroraCommandHook(){
                     "OOBE"
                 ){
 
-                    openAuroraOOBE(
+                    openHorizonOOBE(
                         false
                     );
 
@@ -13913,7 +13885,7 @@ function installAuroraCommandHook(){
    PROCESS SCREEN
 ========================================================= */
 
-function createAuroraProcessScreen(
+function createHorizonProcessScreen(
     options = {}
 ){
 
@@ -13948,7 +13920,7 @@ function createAuroraProcessScreen(
 
     const oldProcess =
         document.getElementById(
-            "wincon10AuroraProcess"
+            "wincon10HorizonProcess"
         );
 
 
@@ -13979,18 +13951,18 @@ function createAuroraProcessScreen(
 
 
     screen.id =
-        "wincon10AuroraProcess";
+        "wincon10HorizonProcess";
 
 
     screen.innerHTML = `
 
 <div
-    class="wincon10-Aurora-process-inner"
+    class="wincon10-Horizon-process-inner"
 >
 
     <img
         src="wincon.png" onerror="this.style.display='none'"
-        class="wincon10-Aurora-logo"
+        class="wincon10-Horizon-logo"
         draggable="false"
         onerror="
             this.style.display='none';
@@ -13998,19 +13970,19 @@ function createAuroraProcessScreen(
     >
 
     <div
-        class="wincon10-Aurora-brand"
+        class="wincon10-Horizon-brand"
     >
         Wincon
     </div>
 
     <div
-        class="wincon10-Aurora-version"
+        class="wincon10-Horizon-version"
     >
-        12 Aurora
+        13 Aurora
     </div>
 
     <div
-        class="wincon10-Aurora-progress"
+        class="wincon10-Horizon-progress"
         role="progressbar"
         aria-valuemin="0"
         aria-valuemax="100"
@@ -14018,17 +13990,17 @@ function createAuroraProcessScreen(
     >
 
         <div
-            class="wincon10-Aurora-progress-bar"
-            id="wincon10AuroraProgressBar"
+            class="wincon10-Horizon-progress-bar"
+            id="wincon10HorizonProgressBar"
         ></div>
 
     </div>
 
     <div
-        class="wincon10-Aurora-status"
-        id="wincon10AuroraStatus"
+        class="wincon10-Horizon-status"
+        id="wincon10HorizonStatus"
     >
-        ${escapeAuroraHTML(
+        ${escapeHorizonHTML(
             statusText
         )}
     </div>
@@ -14038,9 +14010,9 @@ function createAuroraProcessScreen(
         ?
         `
         <div
-            class="wincon10-Aurora-substatus"
+            class="wincon10-Horizon-substatus"
         >
-            ${escapeAuroraHTML(
+            ${escapeHorizonHTML(
                 substatusText
             )}
         </div>
@@ -14058,12 +14030,12 @@ function createAuroraProcessScreen(
         screen
     );
 
-    // Aurora: logo only at first; progress bar appears one second later.
-    const brand = screen.querySelector('.wincon10-Aurora-brand');
-    const version = screen.querySelector('.wincon10-Aurora-version');
-    const status = screen.querySelector('.wincon10-Aurora-status');
-    const substatus = screen.querySelector('.wincon10-Aurora-substatus');
-    const delayedProgress = screen.querySelector('.wincon10-Aurora-progress');
+    // Horizon: logo only at first; progress bar appears one second later.
+    const brand = screen.querySelector('.wincon10-Horizon-brand');
+    const version = screen.querySelector('.wincon10-Horizon-version');
+    const status = screen.querySelector('.wincon10-Horizon-status');
+    const substatus = screen.querySelector('.wincon10-Horizon-substatus');
+    const delayedProgress = screen.querySelector('.wincon10-Horizon-progress');
     [brand, version, status, substatus].forEach(node => { if(node) node.style.display='none'; });
     if(delayedProgress){ delayedProgress.style.opacity='0'; delayedProgress.style.transition='opacity .35s ease'; }
     setTimeout(()=>{ if(screen.isConnected && delayedProgress) delayedProgress.style.opacity='1'; },1000);
@@ -14071,13 +14043,13 @@ function createAuroraProcessScreen(
 
     const bar =
         document.getElementById(
-            "wincon10AuroraProgressBar"
+            "wincon10HorizonProgressBar"
         );
 
 
     const progressRoot =
         screen.querySelector(
-            ".wincon10-Aurora-progress"
+            ".wincon10-Horizon-progress"
         );
 
 
@@ -14292,11 +14264,11 @@ function createAuroraProcessScreen(
    PROCESS SCREEN CSS
 ========================================================= */
 
-function installAuroraProcessCSS(){
+function installHorizonProcessCSS(){
 
     if(
         document.getElementById(
-            "wincon10AuroraProcessCSS"
+            "wincon10HorizonProcessCSS"
         )
     ){
 
@@ -14312,12 +14284,12 @@ function installAuroraProcessCSS(){
 
 
     style.id =
-        "wincon10AuroraProcessCSS";
+        "wincon10HorizonProcessCSS";
 
 
     style.textContent = `
 
-#wincon10AuroraProcess{
+#wincon10HorizonProcess{
 
     position:fixed;
 
@@ -14351,7 +14323,7 @@ function installAuroraProcessCSS(){
 }
 
 
-.wincon10-Aurora-process-inner{
+.wincon10-Horizon-process-inner{
 
     width:420px;
 
@@ -14368,7 +14340,7 @@ function installAuroraProcessCSS(){
 }
 
 
-.wincon10-Aurora-logo{
+.wincon10-Horizon-logo{
 
     width:120px;
 
@@ -14387,7 +14359,7 @@ function installAuroraProcessCSS(){
 }
 
 
-.wincon10-Aurora-brand{
+.wincon10-Horizon-brand{
 
     font-size:30px;
 
@@ -14398,7 +14370,7 @@ function installAuroraProcessCSS(){
 }
 
 
-.wincon10-Aurora-version{
+.wincon10-Horizon-version{
 
     margin-top:4px;
 
@@ -14411,7 +14383,7 @@ function installAuroraProcessCSS(){
 }
 
 
-.wincon10-Aurora-progress{
+.wincon10-Horizon-progress{
 
     width:260px;
 
@@ -14433,7 +14405,7 @@ function installAuroraProcessCSS(){
 }
 
 
-.wincon10-Aurora-progress-bar{
+.wincon10-Horizon-progress-bar{
 
     width:0%;
 
@@ -14452,7 +14424,7 @@ function installAuroraProcessCSS(){
 }
 
 
-.wincon10-Aurora-status{
+.wincon10-Horizon-status{
 
     margin-top:18px;
 
@@ -14463,7 +14435,7 @@ function installAuroraProcessCSS(){
 }
 
 
-.wincon10-Aurora-substatus{
+.wincon10-Horizon-substatus{
 
     margin-top:7px;
 
@@ -14495,7 +14467,7 @@ body.wincon10-oobe-isolated
    CORE BOOT GUARD
 ========================================================= */
 
-function installAuroraCoreBootGuard(){
+function installHorizonCoreBootGuard(){
 
     if(
         window.__WINCON10_CORE_BOOT_GUARD__
@@ -14560,7 +14532,7 @@ function installAuroraCoreBootGuard(){
 
 function runWinconCoreBootOnce(){
 
-    installAuroraCoreBootGuard();
+    installHorizonCoreBootGuard();
 
 
     const legacyBoot =
@@ -14601,7 +14573,7 @@ function runWinconCoreBootOnce(){
    FIRST BOOT OOBE BRIDGE
 ========================================================= */
 
-function launchAuroraFirstBootOOBE(){
+function launchHorizonFirstBootOOBE(){
 
     if(
         window.__WINCON10_OOBE_REBUILT_RUNNING__
@@ -14616,7 +14588,7 @@ function launchAuroraFirstBootOOBE(){
         true;
 
 
-    openAuroraOOBE(
+    openHorizonOOBE(
         true
     );
 
@@ -14630,7 +14602,7 @@ function launchAuroraFirstBootOOBE(){
 window.Wincon10.openOOBE =
     function(){
 
-        openAuroraOOBE(
+        openHorizonOOBE(
             false
         );
 
@@ -14641,7 +14613,7 @@ window.Wincon10.openOOBE =
    BOOT FLOW
 ========================================================= */
 
-function startAuroraBootFlow(){
+function startHorizonBootFlow(){
 
     if(
         window.__WINCON10_BOOT_RUNNING__
@@ -14656,25 +14628,25 @@ function startAuroraBootFlow(){
         true;
 
 
-    installAuroraCSS();
-    installAuroraProcessCSS();
+    installHorizonCSS();
+    installHorizonProcessCSS();
 
     runWinconCoreBootOnce();
 
-    registerAuroraOOBEModule();
-    registerAuroraUserConfigModule();
-    installAuroraCommandHook();
+    registerHorizonOOBEModule();
+    registerHorizonUserConfigModule();
+    installHorizonCommandHook();
 
 
     const completed =
         astRead(
-            Aurora_KEYS.oobeCompleted,
+            Horizon_KEYS.oobeCompleted,
             false
         );
 
 
     const user =
-        getAuroraUser();
+        getHorizonUser();
 
     let hasExistingMenuData=false;
     try{const storedMenu=JSON.parse(localStorage.getItem("winconMenuItems")||"[]");hasExistingMenuData=Array.isArray(storedMenu)&&storedMenu.length>0;}catch(_){}
@@ -14690,7 +14662,7 @@ function startAuroraBootFlow(){
         needsRepair
     ){
 
-        createAuroraProcessScreen({
+        createHorizonProcessScreen({
 
             status:
                 "Wincon 13 Aurora を準備しています...",
@@ -14705,7 +14677,7 @@ function startAuroraBootFlow(){
 
                 const screen =
                     document.getElementById(
-                        "wincon10AuroraProcess"
+                        "wincon10HorizonProcess"
                     );
 
                 if(screen){
@@ -14715,7 +14687,7 @@ function startAuroraBootFlow(){
                 }
 
 
-                launchAuroraFirstBootOOBE();
+                launchHorizonFirstBootOOBE();
 
             }
 
@@ -14726,7 +14698,7 @@ function startAuroraBootFlow(){
     }
 
 
-    createAuroraProcessScreen({
+    createHorizonProcessScreen({
 
         status:
             "Winconを起動しています...",
@@ -14741,7 +14713,7 @@ function startAuroraBootFlow(){
 
             const screen =
                 document.getElementById(
-                    "wincon10AuroraProcess"
+                    "wincon10HorizonProcess"
                 );
 
             if(screen){
@@ -14751,7 +14723,7 @@ function startAuroraBootFlow(){
             }
 
 
-            showAuroraLogin();
+            showHorizonLogin();
 
         }
 
@@ -14764,7 +14736,7 @@ function startAuroraBootFlow(){
    SHUTDOWN
 ========================================================= */
 
-window.Wincon10AuroraShutdown =
+window.Wincon10HorizonShutdown =
     function(){
 
         if(
@@ -14794,14 +14766,14 @@ window.Wincon10AuroraShutdown =
         }catch(e){
 
             console.warn(
-                "[Aurora] saveEnterpriseApps failed during shutdown",
+                "[Horizon] saveEnterpriseApps failed during shutdown",
                 e
             );
 
         }
 
 
-        createAuroraProcessScreen({
+        createHorizonProcessScreen({
 
             status:
                 "シャットダウンしています...",
@@ -14825,7 +14797,7 @@ window.Wincon10AuroraShutdown =
                 }catch(e){
 
                     console.log(
-                        "[Aurora] shutdown complete"
+                        "[Horizon] shutdown complete"
                     );
 
                 }
@@ -14841,7 +14813,7 @@ window.Wincon10AuroraShutdown =
    RESTART
 ========================================================= */
 
-window.Wincon10AuroraRestart =
+window.Wincon10HorizonRestart =
     function(){
 
         if(
@@ -14871,14 +14843,14 @@ window.Wincon10AuroraRestart =
         }catch(e){
 
             console.warn(
-                "[Aurora] saveEnterpriseApps failed during restart",
+                "[Horizon] saveEnterpriseApps failed during restart",
                 e
             );
 
         }
 
 
-        createAuroraProcessScreen({
+        createHorizonProcessScreen({
 
             status:
                 "再起動しています...",
@@ -14908,7 +14880,7 @@ window.Wincon10AuroraRestart =
    RECOVERY
 ========================================================= */
 
-window.Wincon10AuroraRecovery =
+window.Wincon10HorizonRecovery =
     function(){
 
         if(
@@ -14924,7 +14896,7 @@ window.Wincon10AuroraRecovery =
             true;
 
 
-        createAuroraProcessScreen({
+        createHorizonProcessScreen({
 
             status:
                 "Recoveryを起動しています...",
@@ -14939,7 +14911,7 @@ window.Wincon10AuroraRecovery =
 
                 const screen =
                     document.getElementById(
-                        "wincon10AuroraProcess"
+                        "wincon10HorizonProcess"
                     );
 
                 if(screen){
@@ -14989,7 +14961,7 @@ window.Wincon10AuroraRecovery =
 async function clearWinconOwnedStorage(){
     try{if(typeof window.__WINCON12_RAW_STORAGE_CLEAR__==='function')window.__WINCON12_RAW_STORAGE_CLEAR__();else localStorage.clear();}catch(_){}
     try{sessionStorage.clear();}catch(_){}
-    const databases=["WinconAppearanceDB","WinconCameraDB","WinconAuroraDirectoryDB"];
+    const databases=["WinconAppearanceDB","WinconCameraDB","WinconHorizonDirectoryDB"];
     if(window.indexedDB&&typeof indexedDB.deleteDatabase==="function"){
         try{if(typeof indexedDB.databases==='function'){const all=await indexedDB.databases();for(const db of all){if(db.name&&!databases.includes(db.name))databases.push(db.name);}}}catch(_){}
         await Promise.all(databases.map(name=>new Promise(resolve=>{
@@ -15006,7 +14978,7 @@ async function clearWinconOwnedStorage(){
     }
 }
 
-window.Wincon10AuroraFactoryReset =
+window.Wincon10HorizonFactoryReset =
     function(){
 
         if(
@@ -15035,7 +15007,7 @@ window.Wincon10AuroraFactoryReset =
             true;
 
 
-        createAuroraProcessScreen({
+        createHorizonProcessScreen({
 
             status:
                 "初期化しています...",
@@ -15072,7 +15044,7 @@ window.Wincon10AuroraFactoryReset =
 window.Wincon10.logout =
     function(){
 
-        logoutAurora();
+        logoutHorizon();
 
 
         const windows =
@@ -15098,7 +15070,7 @@ window.Wincon10.logout =
         );
 
 
-        createAuroraProcessScreen({
+        createHorizonProcessScreen({
 
             status:
                 "ログアウトしています...",
@@ -15113,7 +15085,7 @@ window.Wincon10.logout =
 
                 const screen =
                     document.getElementById(
-                        "wincon10AuroraProcess"
+                        "wincon10HorizonProcess"
                     );
 
                 if(screen){
@@ -15123,7 +15095,7 @@ window.Wincon10.logout =
                 }
 
 
-                showAuroraLogin();
+                showHorizonLogin();
 
             }
 
@@ -15136,7 +15108,7 @@ window.Wincon10.logout =
    LEGACY POWER COMMAND BRIDGE
 ========================================================= */
 
-function installAuroraPowerCommandBridge(){
+function installHorizonPowerCommandBridge(){
 
     if(
         window.__WINCON10_POWER_COMMAND_BRIDGE__
@@ -15202,7 +15174,7 @@ function installAuroraPowerCommandBridge(){
     window.shutdownSystem =
         function(){
 
-            return window.Wincon10AuroraShutdown();
+            return window.Wincon10HorizonShutdown();
 
         };
 
@@ -15210,7 +15182,7 @@ function installAuroraPowerCommandBridge(){
     window.restartSystem =
         function(){
 
-            return window.Wincon10AuroraRestart();
+            return window.Wincon10HorizonRestart();
 
         };
 
@@ -15238,7 +15210,7 @@ function installAuroraPowerCommandBridge(){
             }
 
 
-            return window.Wincon10AuroraRecovery();
+            return window.Wincon10HorizonRecovery();
 
         };
 
@@ -15246,7 +15218,7 @@ function installAuroraPowerCommandBridge(){
     window.resetSystem =
         function(){
 
-            return window.Wincon10AuroraFactoryReset();
+            return window.Wincon10HorizonFactoryReset();
 
         };
 
@@ -15257,7 +15229,7 @@ function installAuroraPowerCommandBridge(){
 }
 
 
-installAuroraPowerCommandBridge();
+installHorizonPowerCommandBridge();
 
 
 /* =========================================================
@@ -15265,7 +15237,7 @@ installAuroraPowerCommandBridge();
 ========================================================= */
 
 if(
-    !window.__WINCON10_Aurora_BOOT_OBSERVER__
+    !window.__WINCON10_Horizon_BOOT_OBSERVER__
 ){
 
     const observer =
@@ -15274,7 +15246,7 @@ if(
 
                 const process =
                     document.getElementById(
-                        "wincon10AuroraProcess"
+                        "wincon10HorizonProcess"
                     );
 
 
@@ -15352,7 +15324,7 @@ if(
     );
 
 
-    window.__WINCON10_Aurora_BOOT_OBSERVER__ =
+    window.__WINCON10_Horizon_BOOT_OBSERVER__ =
         observer;
 
 }
@@ -15362,11 +15334,11 @@ if(
    INITIALIZE
 ========================================================= */
 
-installAuroraCSS();
-installAuroraProcessCSS();
+installHorizonCSS();
+installHorizonProcessCSS();
 
 
-function initializeAuroraBoot(){
+function initializeHorizonBoot(){
 
     if(
         window.__WINCON10_BOOT_INIT_SCHEDULED__
@@ -15381,7 +15353,7 @@ function initializeAuroraBoot(){
         true;
 
 
-    startAuroraBootFlow();
+    startHorizonBootFlow();
 
 }
 
@@ -15393,7 +15365,7 @@ if(
 
     document.addEventListener(
         "DOMContentLoaded",
-        initializeAuroraBoot,
+        initializeHorizonBoot,
         {
             once:
                 true
@@ -15402,7 +15374,7 @@ if(
 
 }else{
 
-    initializeAuroraBoot();
+    initializeHorizonBoot();
 
 }
 
@@ -15413,7 +15385,7 @@ console.log(
 
 
 /* =========================================================
-   END Aurora INTEGRATION
+   END Horizon INTEGRATION
 ========================================================= */
 
 })();
@@ -18763,15 +18735,15 @@ console.log(
  // Improve app routing for all known app types. Preserve the native launcher when present.
  window.launchWinconItem=function(item){
   if(!item)throw new Error('起動対象が指定されていません');
-  const map={'assistant':()=>window.toggleWinconAssistant?.(),'user-config':()=>window.Wincon12UserConfig?.(),'camera':()=>window.winconCamera?.open(),'media-player':()=>window.openWinconMediaPlayer?.(),'wincon-update':()=>window.WinconUpdateManager?.open(),'Aurora-directory':()=>window.openAuroraDirectory?.(),'Aurora-note':()=>window.openAuroraNote?.(),'miniapps-builder':()=>window.openWinconMiniAppsBuilder?.(),'miniapps-utility':()=>window.openWinconMiniAppsUtility?.(),'wincon-native-app':()=>window.openWinconNativeApp?.(item),'sail-webapp':()=>window.openSailInstalledWebApp?.(item),'wincon-intelligence':()=>window.WinconIntelligence?.open?.(),'externalHTML':()=>window.openExternalHTML?.(item),'appcenter':()=>{const fn=window.openAppCenter||(typeof openAppCenter==='function'?openAppCenter:null);if(typeof fn!=='function')throw new Error('Module Center の起動関数 openAppCenter が登録されていません');return fn();},'gamecenter':()=>{const fn=window.openGameCenter||(typeof openGameCenter==='function'?openGameCenter:null);if(typeof fn!=='function')throw new Error('Module Center Game の起動関数 openGameCenter が登録されていません');return fn();},'wincon-game-mode':()=>{const fn=window.openWinconGameMode;if(typeof fn!=='function')throw new Error('Game Mode の起動関数 openWinconGameMode が登録されていません');return fn();},'appcenterdev':()=>{const fn=window.openAppCenterDeveloper||(typeof openAppCenterDeveloper==='function'?openAppCenterDeveloper:null);if(typeof fn!=='function')throw new Error('Module Center Dev の起動関数 openAppCenterDeveloper が登録されていません');return fn();},'terminal':()=>window.openTerminal?.(),'recovery':()=>window.openRecovery?.(),'browser':()=>window.openBrowser?.(),'settings':()=>window.openSystemSettings?.(false),'task':()=>window.openTaskManager?.(),'transfer':()=>window.openTransferApp?.(),'reset':()=>window.openResetCenter?.(),'coreservice':()=>window.openCoreService?.(),'file':()=>window.openFileManager?.(),'diskutility':()=>window.openDiskUtility?.(),'window':()=>window.openTestWindow?.(),'popup':()=>window.openTestPopup?.(),'language-settings':()=>window.openWinconLanguageSettings?.(),'winconAppearance':()=>window.openAppearanceAccessibility?.()};
-  if(map[item.type]){const result=map[item.type]();if(result===undefined&&['assistant','user-config','camera','wincon-update','Aurora-directory','Aurora-note','miniapps-builder','miniapps-utility','wincon-native-app','sail-webapp','wincon-intelligence','externalHTML','appcenter','gamecenter','wincon-game-mode','appcenterdev','terminal','recovery','browser','settings','task','transfer','reset','coreservice','file','diskutility','window','popup'].includes(item.type)){/* void-returning launchers are valid */}return true}
+  const map={'assistant':()=>window.toggleWinconAssistant?.(),'user-config':()=>window.Wincon12UserConfig?.(),'camera':()=>window.winconCamera?.open(),'media-player':()=>window.openWinconMediaPlayer?.(),'wincon-update':()=>window.WinconUpdateManager?.open(),'horizon-directory':()=>window.openHorizonDirectory?.(),'horizon-note':()=>window.openHorizonNote?.(),'miniapps-builder':()=>window.openWinconMiniAppsBuilder?.(),'miniapps-utility':()=>window.openWinconMiniAppsUtility?.(),'wincon-native-app':()=>window.openWinconNativeApp?.(item),'sail-webapp':()=>window.openSailInstalledWebApp?.(item),'wincon-intelligence':()=>window.WinconIntelligence?.open?.(),'externalHTML':()=>window.openExternalHTML?.(item),'appcenter':()=>{const fn=window.openAppCenter||(typeof openAppCenter==='function'?openAppCenter:null);if(typeof fn!=='function')throw new Error('Module Center の起動関数 openAppCenter が登録されていません');return fn();},'gamecenter':()=>{const fn=window.openGameCenter||(typeof openGameCenter==='function'?openGameCenter:null);if(typeof fn!=='function')throw new Error('Module Center Game の起動関数 openGameCenter が登録されていません');return fn();},'wincon-game-mode':()=>{const fn=window.openWinconGameMode;if(typeof fn!=='function')throw new Error('Game Mode の起動関数 openWinconGameMode が登録されていません');return fn();},'appcenterdev':()=>{const fn=window.openAppCenterDeveloper||(typeof openAppCenterDeveloper==='function'?openAppCenterDeveloper:null);if(typeof fn!=='function')throw new Error('Module Center Dev の起動関数 openAppCenterDeveloper が登録されていません');return fn();},'terminal':()=>window.openTerminal?.(),'recovery':()=>window.openRecovery?.(),'browser':()=>window.openBrowser?.(),'settings':()=>window.openSystemSettings?.(false),'task':()=>window.openTaskManager?.(),'transfer':()=>window.openTransferApp?.(),'reset':()=>window.openResetCenter?.(),'coreservice':()=>window.openCoreService?.(),'file':()=>window.openFileManager?.(),'diskutility':()=>window.openDiskUtility?.(),'window':()=>window.openTestWindow?.(),'popup':()=>window.openTestPopup?.(),'language-settings':()=>window.openWinconLanguageSettings?.(),'winconAppearance':()=>window.openAppearanceAccessibility?.()};
+  if(map[item.type]){const result=map[item.type]();if(result===undefined&&['assistant','user-config','camera','wincon-update','horizon-directory','horizon-note','miniapps-builder','miniapps-utility','wincon-native-app','sail-webapp','wincon-intelligence','externalHTML','appcenter','gamecenter','wincon-game-mode','appcenterdev','terminal','recovery','browser','settings','task','transfer','reset','coreservice','file','diskutility','window','popup'].includes(item.type)){/* void-returning launchers are valid */}return true}
   if(typeof item.onClick==='function'){item.onClick();return true}
   throw new Error(`未対応のアプリタイプ: ${item.type||'unknown'}`);
  };
  // Route the existing Start-menu dispatcher through the compatibility adapter and surface failures.
  const priorStartLauncher=window.launchItem;
  if(typeof priorStartLauncher==='function'){window.launchItem=function(item){try{return window.launchWinconItem(item)}catch(error){console.error('[Wincon App Launch]',item,error);showError('アプリを起動できません',`${item?.title||'アプリ'}を開けませんでした。`,'warning',error?.stack||error?.message||String(error));return false}}}
- // Make the terminal's openapp command resolve by ID, title, and modern Aurora type.
+ // Make the terminal's openapp command resolve by ID, title, and modern Horizon type.
  const oldOpenAppCommand=window.openAppCommand;
  window.openAppCommand=function(args,print){const name=args.slice(1).filter(a=>!a.startsWith('type=')).join(' ').trim();const app=(window.menuItems||[]).find(m=>m.title?.toLowerCase()===name.toLowerCase()||m.id?.toLowerCase()===name.toLowerCase());if(!app){print('モジュールが見つかりません: '+name);return}try{window.launchWinconItem(app);print(`${app.title} を起動しました`)}catch(e){console.error('[Terminal openapp]',e);showError('アプリを起動できません',e.message,'warning',e.stack);print('起動エラー: '+e.message)}};
 
@@ -18799,8 +18771,8 @@ console.log(
  // Preserve existing Ctrl+Shift security options; all other window requests are blocked in kiosk mode.
  if(typeof window.createWindow==='function'&&!window.__W12_KIOSK_CREATE_GUARD__){window.__W12_KIOSK_CREATE_GUARD__=true;const originalCreateWindow=window.createWindow;window.createWindow=function(options={}){if(window.__W12_KIOSK_ACTIVE__&&!window.__W12_KIOSK_LAUNCHING__&&!/セキュリティオプション/.test(String(options.title||''))){console.warn('[Kiosk] blocked window:',options.title);return null;}return originalCreateWindow.call(this,options)};}
  // Launch kiosk mode after a successful user login. Normal users are unaffected.
- const originalContinueAfterLogin=window.continueAuroraAfterLogin;
- if(typeof originalContinueAfterLogin==='function'&&!window.__W12_KIOSK_LOGIN_HOOK__){window.__W12_KIOSK_LOGIN_HOOK__=true;window.continueAuroraAfterLogin=function(){const user=typeof getAuroraUser==='function'?getAuroraUser():null;if(user?.kioskMode){if(window.__WINCON12_LOCK_CLOCK__){clearInterval(window.__WINCON12_LOCK_CLOCK__);window.__WINCON12_LOCK_CLOCK__=null;}document.getElementById('wincon10LoginOverlay')?.remove();enterKioskMode(user);return;}return originalContinueAfterLogin.apply(this,arguments)};}
+ const originalContinueAfterLogin=window.continueHorizonAfterLogin;
+ if(typeof originalContinueAfterLogin==='function'&&!window.__W12_KIOSK_LOGIN_HOOK__){window.__W12_KIOSK_LOGIN_HOOK__=true;window.continueHorizonAfterLogin=function(){const user=typeof getHorizonUser==='function'?getHorizonUser():null;if(user?.kioskMode){if(window.__WINCON12_LOCK_CLOCK__){clearInterval(window.__WINCON12_LOCK_CLOCK__);window.__WINCON12_LOCK_CLOCK__=null;}document.getElementById('wincon10LoginOverlay')?.remove();enterKioskMode(user);return;}return originalContinueAfterLogin.apply(this,arguments)};}
 
  // Existing function declarations are lexical globals; route terminal calls through the global adapter.
  window.addEventListener('DOMContentLoaded',()=>{const last=sessionStorage.getItem('wincon12_last_bsod');if(last){sessionStorage.removeItem('wincon12_last_bsod');showError('前回の異常終了','前回の起動で重大エラーが発生しました。','warning',last)}}, {once:true});
@@ -21898,20 +21870,20 @@ if (
        デスクトップ起動後の通知
     ===================================================== */
 
-    const originalStartAuroraDesktop =
-        window.startAuroraDesktop;
+    const originalStartHorizonDesktop =
+        window.startHorizonDesktop;
 
     if (
-        typeof originalStartAuroraDesktop === "function" &&
+        typeof originalStartHorizonDesktop === "function" &&
         !window.__WINCON_UPDATE_START_WRAPPED__
     ) {
 
         window.__WINCON_UPDATE_START_WRAPPED__ = true;
 
-        window.startAuroraDesktop = function (...args) {
+        window.startHorizonDesktop = function (...args) {
 
             const result =
-                originalStartAuroraDesktop.apply(this, args);
+                originalStartHorizonDesktop.apply(this, args);
 
             const updateResult =
                 window.__WINCON_DAILY_UPDATE_RESULT__;
@@ -22582,7 +22554,7 @@ console.log("[Wincon] Extended installer loaded");
                 "window", "popup", "file", "task", "settings", "assistant",
                 "wincon-intelligence", "transfer", "terminal", "coreservice",
                 "recovery", "browser", "appcenter", "appcenterdev", "diskutility",
-                "Aurora-directory", "Aurora-note", "miniapps-builder", "miniapps-utility", "wincon-native-app"
+                "horizon-directory", "horizon-note", "miniapps-builder", "miniapps-utility", "wincon-native-app"
             ].includes(app.type)) {
                 items.push(app);
             }
@@ -23027,8 +22999,8 @@ console.log("[Wincon] Extended installer loaded");
                 case "popup": openTestPopup(); break;
                 case "file": openDiskUtility(); break;
                 case "diskutility": openDiskUtility(); break;
-                case "Aurora-directory": openAuroraDirectory(); break;
-                case "Aurora-note": openAuroraNote(); break;
+                case "horizon-directory": openHorizonDirectory(); break;
+                case "horizon-note": openHorizonNote(); break;
                 case "miniapps-builder": openWinconMiniAppsBuilder(); break;
                 case "miniapps-utility": openWinconMiniAppsUtility(); break;
                 case "wincon-native-app": openWinconNativeApp(app); break;
@@ -23255,10 +23227,10 @@ console.log("[Wincon] Extended installer loaded");
 
 </script>
 <script>
-/* Wincon 13 Aurora: Aurora Directory / Note / Mini Apps / Installer Utility */
+/* Wincon 13 Aurora: Horizon Directory / Note / Mini Apps / Installer Utility */
 (function(){
 'use strict';
-const DB_NAME='WinconAuroraDirectoryDB', DB_VERSION=1, STORE='entries';
+const DB_NAME='WinconHorizonDirectoryDB', DB_VERSION=1, STORE='entries';
 const LS_APPS='winconMiniAppsInstalled', LS_ASSOC='winconFileAssociations', LS_DATA='winconMiniAppsData';
 let dbPromise;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -23281,18 +23253,18 @@ function ensureBuiltins(){
  if(!Array.isArray(menuItems))return;
  const old=menuItems.find(x=>x&&x.type==='file');if(old){old.title='Disk Utility';old.icon='💽';old.type='diskutility';old.system=true;}
  const defs=[
-  {id:'wincon-Aurora-directory',title:'Aurora Directory',icon:'🗂️',type:'Aurora-directory',system:true},
-  {id:'wincon-Aurora-note',title:'Aurora Note',icon:'📝',type:'Aurora-note',system:true},
+  {id:'wincon-horizon-directory',title:'Horizon Directory',icon:'🗂️',type:'horizon-directory',system:true},
+  {id:'wincon-horizon-note',title:'Horizon Note',icon:'📝',type:'horizon-note',system:true},
   {id:'wincon-miniapps-builder',title:'Wincon WIC Builder',icon:'📦',type:'miniapps-builder',system:true},
   {id:'wincon-miniapps-utility',title:'Wincon Mini Apps Utility',icon:'📦',type:'miniapps-utility',system:true}
  ];
  defs.forEach(d=>{const old=menuItems.find(x=>x&&x.id===d.id);if(!old)menuItems.push(d);else{old.title=d.title;old.icon=d.icon;old.type=d.type;old.system=true;}});
- // Persist the renamed Disk Utility and built-in Aurora tools.
+ // Persist the renamed Disk Utility and built-in Horizon tools.
  try{localStorage.setItem('winconMenuItems',JSON.stringify(menuItems));}catch(_){}
 }
-function style(){if(document.getElementById('AuroraDirectoryStyle'))return;const s=document.createElement('style');s.id='AuroraDirectoryStyle';s.textContent=`
+function style(){if(document.getElementById('horizonDirectoryStyle'))return;const s=document.createElement('style');s.id='horizonDirectoryStyle';s.textContent=`
 .hd-wrap{display:flex;flex-direction:column;height:100%;min-height:420px;color:var(--text,#222);font-family:inherit}.hd-toolbar{display:flex;gap:7px;flex-wrap:wrap;padding:8px;border-bottom:1px solid #8884}.hd-toolbar button,.hd-btn{border:1px solid #8886;border-radius:7px;padding:7px 12px;background:var(--surface,#f4f4f4);color:inherit;cursor:pointer}.hd-toolbar button:hover,.hd-btn:hover{background:#4b91db22}.hd-path{padding:8px 12px;background:#8881;border-bottom:1px solid #8883;font-size:13px}.hd-body{display:grid;grid-template-columns:220px 1fr;flex:1;min-height:0}.hd-tree{overflow:auto;border-right:1px solid #8884;padding:8px}.hd-tree button{display:block;width:100%;text-align:left;border:0;background:transparent;color:inherit;padding:7px;border-radius:5px;cursor:pointer}.hd-tree button:hover,.hd-tree button.active{background:#3986d533}.hd-list{overflow:auto;padding:10px}.hd-table{width:100%;border-collapse:collapse;font-size:14px}.hd-table th,.hd-table td{text-align:left;padding:9px 8px;border-bottom:1px solid #8883}.hd-table tr:hover{background:#3986d51c}.hd-entry{cursor:pointer}.hd-entry-name{display:flex;align-items:center;gap:9px}.hd-context{position:fixed;z-index:2147483646;min-width:210px;padding:5px;background:#20242c;color:#fff;border:1px solid #ffffff30;border-radius:9px;box-shadow:0 12px 35px #0007}.hd-context button{display:block;width:100%;padding:9px 12px;text-align:left;color:inherit;background:transparent;border:0;border-radius:5px;cursor:pointer}.hd-context button:hover{background:#ffffff20}.hd-note{display:flex;flex-direction:column;height:100%;gap:8px}.hd-note textarea{flex:1;min-height:300px;width:100%;box-sizing:border-box;resize:none;padding:12px;border:1px solid #8886;border-radius:8px;background:var(--input-bg,#fff);color:var(--text,#222);font:14px/1.6 Consolas,monospace}.hd-modal-back{position:fixed;inset:0;z-index:2147483647;background:#0009;display:flex;align-items:center;justify-content:center;padding:18px}.hd-modal{width:min(540px,100%);max-height:90%;overflow:auto;background:var(--window-bg,#fff);color:var(--text,#222);padding:22px;border-radius:12px;box-shadow:0 20px 60px #0008}.hd-modal h2{margin-top:0}.hd-modal input,.hd-modal textarea,.hd-modal select{box-sizing:border-box;width:100%;margin:6px 0 12px;padding:9px;border:1px solid #8888;border-radius:6px;background:var(--input-bg,#fff);color:var(--text,#222)}.hd-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}.hd-muted{opacity:.72;font-size:12px}.hd-builder-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.hd-builder-grid label{display:block;font-size:13px}.hd-full{grid-column:1/-1}.hd-preview{border:1px solid #cbd5e1;border-radius:8px;padding:10px;max-height:180px;overflow:auto;background:#e8eef6;color:#172033!important}.hd-builder .hd-preview{background:#101827;color:#e5edf8!important;border-color:#52647c}.hd-builder{color:#172033!important;background:#f4f7fb!important}.hd-builder h1,.hd-builder h2,.hd-builder h3,.hd-builder p,.hd-builder label{color:#172033!important}.hd-builder-intro,.hd-builder-info{background:#e4edf8;color:#24364d!important;border:1px solid #c5d5e8;border-radius:9px;padding:12px;line-height:1.6}.hd-builder-panel{background:#fff;color:#172033;border:1px solid #cbd5e1;border-radius:12px;padding:16px;margin-top:14px;box-shadow:0 3px 12px #15223812}.hd-builder-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.hd-builder-grid label{color:#172033!important;font-size:14px!important;font-weight:650}.hd-builder-grid input,.hd-builder-grid textarea,.hd-builder-grid select{display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:10px 12px;border:1px solid #9aaec4;border-radius:7px;background:#fff!important;color:#121827!important;font:14px/1.45 system-ui,sans-serif}.hd-builder-grid textarea{font-family:Consolas,monospace;line-height:1.5}.hd-builder-grid input::placeholder,.hd-builder-grid textarea::placeholder{color:#64748b;opacity:1}.hd-builder .hd-toolbar button,.hd-builder .hd-btn{background:#e8eef6!important;color:#172033!important;border:1px solid #9aabc0!important;font-weight:650}.hd-builder .hd-primary{background:#1769aa!important;color:#fff!important;border-color:#12568d!important;padding:12px 17px;margin-top:14px}.hd-builder .hd-test-preset{background:#fff4d6!important;color:#593b00!important;border-color:#d8a83c!important}.hd-builder .hd-preview{background:#101827;color:#e5edf8;border-color:#52647c}.hd-builder .hd-code{white-space:pre-wrap}.hd-builder-tabs{background:#e4edf8;border-radius:9px} .hd-builder-panel[hidden]{display:none!important}
-/* Aurora Directory / Note / Utility: force readable light surfaces regardless of Wincon theme variables. */
+/* Horizon Directory / Note / Utility: force readable light surfaces regardless of Wincon theme variables. */
 .hd-wrap:not(.hd-builder){background:#f4f7fb!important;color:#172033!important}
 .hd-wrap:not(.hd-builder) h1,.hd-wrap:not(.hd-builder) h2,.hd-wrap:not(.hd-builder) h3,.hd-wrap:not(.hd-builder) p,.hd-wrap:not(.hd-builder) label,.hd-wrap:not(.hd-builder) th,.hd-wrap:not(.hd-builder) td,.hd-wrap:not(.hd-builder) span{color:#172033!important}
 .hd-wrap:not(.hd-builder) .hd-toolbar{background:#e8eef6!important;border-color:#cbd5e1!important}
@@ -23314,18 +23286,18 @@ function style(){if(document.getElementById('AuroraDirectoryStyle'))return;const
 `;document.head.appendChild(s);}
 function showModal(title,body,buttons){const back=document.createElement('div');back.className='hd-modal-back';back.innerHTML=`<section class="hd-modal"><h2>${esc(title)}</h2><div class="hd-modal-body">${body}</div><div class="hd-actions" style="margin-top:16px"></div></section>`;const actions=back.querySelector('.hd-actions');(buttons||[]).forEach(b=>{const el=document.createElement('button');el.className='hd-btn';el.textContent=b.label;el.onclick=()=>{if(b.onClick)b.onClick(back);if(b.close!==false)back.remove();};actions.appendChild(el);});back.addEventListener('click',e=>{if(e.target===back)back.remove();});document.body.appendChild(back);return back;}
 function getWindowContent(win){return win?.querySelector('.content')||null;}
-async function openDirectory(){style();const win=createWindow({title:'Aurora Directory',icon:'🗂️',width:1050,height:720,content:`<div class="hd-wrap"><div class="hd-toolbar"><button data-act="back">← 戻る</button><button data-act="up">↑ 上へ</button><button data-act="newfolder">📁 新しいフォルダ</button><button data-act="newfile">📄 新しいファイル</button><button data-act="upload">⬆ ファイルを追加</button><button data-act="uploadfolder">📂 フォルダを追加</button><button data-act="zip">🗜️ ZIPに圧縮</button><button data-act="extract">📦 ZIPを解凍</button><button data-act="refresh">↻ 更新</button><input hidden multiple type="file" data-file-input><input hidden multiple webkitdirectory directory type="file" data-folder-input></div><div class="hd-path" data-path>/</div><div class="hd-body"><aside class="hd-tree" data-tree></aside><main class="hd-list"><table class="hd-table"><thead><tr><th>名前</th><th>種類</th><th>サイズ</th><th>更新日時</th></tr></thead><tbody data-list></tbody></table><p class="hd-muted">右クリックで操作メニューを表示。ファイルはこのブラウザ内のIndexedDBに保存されます。</p></main></div></div>`});
+async function openDirectory(){style();const win=createWindow({title:'Horizon Directory',icon:'🗂️',width:1050,height:720,content:`<div class="hd-wrap"><div class="hd-toolbar"><button data-act="back">← 戻る</button><button data-act="up">↑ 上へ</button><button data-act="newfolder">📁 新しいフォルダ</button><button data-act="newfile">📄 新しいファイル</button><button data-act="upload">⬆ ファイルを追加</button><button data-act="uploadfolder">📂 フォルダを追加</button><button data-act="zip">🗜️ ZIPに圧縮</button><button data-act="extract">📦 ZIPを解凍</button><button data-act="refresh">↻ 更新</button><input hidden multiple type="file" data-file-input><input hidden multiple webkitdirectory directory type="file" data-folder-input></div><div class="hd-path" data-path>/</div><div class="hd-body"><aside class="hd-tree" data-tree></aside><main class="hd-list"><table class="hd-table"><thead><tr><th>名前</th><th>種類</th><th>サイズ</th><th>更新日時</th></tr></thead><tbody data-list></tbody></table><p class="hd-muted">右クリックで操作メニューを表示。ファイルはこのブラウザ内のIndexedDBに保存されます。</p></main></div></div>`});
  const root=getWindowContent(win)?.querySelector('.hd-wrap');if(!root)return;let current='';let selected=null;
  const list=root.querySelector('[data-list]'),tree=root.querySelector('[data-tree]'),pathLabel=root.querySelector('[data-path]');
  async function render(){const all=await allEntries();pathLabel.textContent='/'+current;list.replaceChildren();const children=all.filter(e=>dirname(e.path)===current).sort((a,b)=>(a.type==='folder'?-1:1)-(b.type==='folder'?-1:1)||a.name.localeCompare(b.name,'ja'));for(const e of children){const tr=document.createElement('tr');tr.className='hd-entry';const icon=e.type==='folder'?'📁':e.name.toLowerCase().endsWith('.wincapps')?'🧩':e.name.toLowerCase().endsWith('.zip')?'🗜️':'📄';tr.innerHTML=`<td><span class="hd-entry-name"><span>${icon}</span><span>${esc(e.name)}</span></span></td><td>${e.type==='folder'?'フォルダ':esc(ext(e.name)||'ファイル')}</td><td>${e.type==='folder'?'—':formatSize(e.size||0)}</td><td>${e.updated?new Date(e.updated).toLocaleString():'—'}</td>`;tr.addEventListener('click',()=>{selected=e.path;root.querySelectorAll('tr').forEach(x=>x.style.background='');tr.style.background='#3986d533';});tr.addEventListener('dblclick',()=>{if(e.type==='folder'){current=e.path;selected=null;render();}else openStoredFile(e.path);});tr.addEventListener('contextmenu',ev=>{ev.preventDefault();selected=e.path;showContext(ev.clientX,ev.clientY,e);});list.appendChild(tr);}
  tree.replaceChildren();const home=document.createElement('button');home.textContent='🏠 このPC';home.classList.toggle('active',!current);home.onclick=()=>{current='';selected=null;render();};tree.appendChild(home);const folders=all.filter(e=>e.type==='folder').sort((a,b)=>a.path.localeCompare(b.path,'ja'));folders.forEach(f=>{const b=document.createElement('button');const depth=f.path.split('/').length;b.style.paddingLeft=(8+depth*10)+'px';b.textContent='📁 '+f.name;b.classList.toggle('active',current===f.path);b.onclick=()=>{current=f.path;selected=null;render();};tree.appendChild(b);});}
  function formatSize(n){if(n<1024)return n+' B';if(n<1048576)return (n/1024).toFixed(1)+' KB';return (n/1048576).toFixed(1)+' MB';}
- function showContext(x,y,e){document.querySelector('.hd-context')?.remove();const m=document.createElement('div');m.className='hd-context';m.style.left=Math.min(x,innerWidth-230)+'px';m.style.top=Math.min(y,innerHeight-330)+'px';const opts=[['開く',()=>e.type==='folder'?(current=e.path,render()):openStoredFile(e.path)],...(e.type!=='folder'&&['html','htm','svg'].includes(ext(e.name))?[['Sail Browserで開始',async()=>{const file=await getEntry(e.path);if(file&&window.WinconSailOpenBlob)window.WinconSailOpenBlob(file.blob,basename(e.path));}]]:[]),...(e.type!=='folder'&&['txt','md','json','csv','xml','html','css','js','log'].includes(ext(e.name))?[['Aurora Noteで開く',()=>openNoteForPath(e.path)]]:[]),['名前の変更',()=>renameEntry(e)],['削除',()=>deleteEntryConfirm(e)],['一度だけ別のアプリで開く',()=>openWithDialog(e,false)],['常にこのアプリで開く',()=>openWithDialog(e,true)],['ダウンロード',()=>downloadEntry(e)]];opts.forEach(([label,fn])=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>{m.remove();fn();};m.appendChild(b);});document.body.appendChild(m);const close=ev=>{if(!m.contains(ev.target)){m.remove();document.removeEventListener('pointerdown',close,true);}};setTimeout(()=>document.addEventListener('pointerdown',close,true),0);}
+ function showContext(x,y,e){document.querySelector('.hd-context')?.remove();const m=document.createElement('div');m.className='hd-context';m.style.left=Math.min(x,innerWidth-230)+'px';m.style.top=Math.min(y,innerHeight-330)+'px';const opts=[['開く',()=>e.type==='folder'?(current=e.path,render()):openStoredFile(e.path)],...(e.type!=='folder'&&['html','htm','svg'].includes(ext(e.name))?[['Sail Browserで開始',async()=>{const file=await getEntry(e.path);if(file&&window.WinconSailOpenBlob)window.WinconSailOpenBlob(file.blob,basename(e.path));}]]:[]),...(e.type!=='folder'&&['txt','md','json','csv','xml','html','css','js','log'].includes(ext(e.name))?[['Horizon Noteで開く',()=>openNoteForPath(e.path)]]:[]),['名前の変更',()=>renameEntry(e)],['削除',()=>deleteEntryConfirm(e)],['一度だけ別のアプリで開く',()=>openWithDialog(e,false)],['常にこのアプリで開く',()=>openWithDialog(e,true)],['ダウンロード',()=>downloadEntry(e)]];opts.forEach(([label,fn])=>{const b=document.createElement('button');b.textContent=label;b.onclick=()=>{m.remove();fn();};m.appendChild(b);});document.body.appendChild(m);const close=ev=>{if(!m.contains(ev.target)){m.remove();document.removeEventListener('pointerdown',close,true);}};setTimeout(()=>document.addEventListener('pointerdown',close,true),0);}
  async function renameEntry(e){const n=prompt('新しい名前',e.name);if(!n||n===e.name)return;const target=dirname(e.path)?dirname(e.path)+'/'+n:n;if(await getEntry(target)){alert('同じ名前が既にあります');return;}const all=await allEntries(),move=all.filter(x=>x.path===e.path||x.path.startsWith(e.path+'/'));for(const item of move){const next={...item,path:target+item.path.slice(e.path.length),name:basename(target+item.path.slice(e.path.length)),updated:Date.now()};await putEntry(next);await deleteEntry(item.path);}render();}
  async function deleteEntryConfirm(e){if(!confirm(`「${e.name}」を削除しますか？`))return;const all=await allEntries();for(const x of all.filter(x=>x.path===e.path||x.path.startsWith(e.path+'/')))await deleteEntry(x.path);render();}
  async function downloadEntry(e){if(e.type==='folder'){alert('フォルダのダウンロードはZIP圧縮を使用してください');return;}const blob=e.blob instanceof Blob?e.blob:new Blob([e.blob||'']);downloadBlob(blob,e.name);}
- async function openWithDialog(e,always){const apps=[{title:'Aurora Note',icon:'📝',type:'Aurora-note',fileExtensions:['txt','md','json','csv','xml','html','css','js']} ,...(Array.isArray(menuItems)?menuItems.filter(a=>a&&a.fileExtensions&&a.type==='externalHTML'):[])];const body=`<p>「${esc(e.name)}」を開くアプリを選択してください。</p><select data-app>${apps.map((a,i)=>`<option value="${i}">${esc(a.icon||'📄')} ${esc(a.title)}</option>`).join('')}</select>`;showModal(always?'常にこのアプリで開く':'アプリを選択',body,[{label:'キャンセル'},{label:'開く',onClick:async back=>{const i=Number(back.querySelector('[data-app]').value),a=apps[i];if(always){const assoc=getAssociations();assoc[ext(e.name)]=a.id||a.type;localStorage.setItem(LS_ASSOC,JSON.stringify(assoc));}if(a.type==='Aurora-note')openNoteForPath(e.path);else if(a.type==='externalHTML')openExternalHTML(a);}}]);}
- async function openStoredFile(p){const e=await getEntry(p);if(!e)return;if(['mp3','wav','ogg','m4a','aac','flac','mp4','webm','mov','m4v'].includes(ext(p))){return window.openWinconMediaPlayer?.(e.blob,basename(p));}if(ext(p)==='wincapps'){const txt=await e.blob.text();try{await window.WinconMiniAppsUtility.open(JSON.parse(txt),p);}catch(err){alert('wincappsを読み込めません: '+err.message);}return;}const assoc=getAssociations()[ext(p)];if(assoc){if(assoc==='Aurora-note')return openNoteForPath(p);const app=menuItems.find(a=>a&&((a.id===assoc)||(a.type===assoc)));if(app&&app.type==='externalHTML')return openExternalHTML(app);}
+ async function openWithDialog(e,always){const apps=[{title:'Horizon Note',icon:'📝',type:'horizon-note',fileExtensions:['txt','md','json','csv','xml','html','css','js']} ,...(Array.isArray(menuItems)?menuItems.filter(a=>a&&a.fileExtensions&&a.type==='externalHTML'):[])];const body=`<p>「${esc(e.name)}」を開くアプリを選択してください。</p><select data-app>${apps.map((a,i)=>`<option value="${i}">${esc(a.icon||'📄')} ${esc(a.title)}</option>`).join('')}</select>`;showModal(always?'常にこのアプリで開く':'アプリを選択',body,[{label:'キャンセル'},{label:'開く',onClick:async back=>{const i=Number(back.querySelector('[data-app]').value),a=apps[i];if(always){const assoc=getAssociations();assoc[ext(e.name)]=a.id||a.type;localStorage.setItem(LS_ASSOC,JSON.stringify(assoc));}if(a.type==='horizon-note')openNoteForPath(e.path);else if(a.type==='externalHTML')openExternalHTML(a);}}]);}
+ async function openStoredFile(p){const e=await getEntry(p);if(!e)return;if(['mp3','wav','ogg','m4a','aac','flac','mp4','webm','mov','m4v'].includes(ext(p))){return window.openWinconMediaPlayer?.(e.blob,basename(p));}if(ext(p)==='wincapps'){const txt=await e.blob.text();try{await window.WinconMiniAppsUtility.open(JSON.parse(txt),p);}catch(err){alert('wincappsを読み込めません: '+err.message);}return;}const assoc=getAssociations()[ext(p)];if(assoc){if(assoc==='horizon-note')return openNoteForPath(p);const app=menuItems.find(a=>a&&((a.id===assoc)||(a.type===assoc)));if(app&&app.type==='externalHTML')return openExternalHTML(app);}
  if(['html','htm','svg'].includes(ext(p))){if(typeof window.WinconSailOpenBlob==='function')return window.WinconSailOpenBlob(e.blob instanceof Blob?e.blob:new Blob([e.blob||''],{type:'text/html'}),basename(p));}if(['txt','md','json','csv','xml','css','js','log'].includes(ext(p)))return openNoteForPath(p);if(ext(p)==='zip')return extractZip(p);downloadEntry(e);}
  root.querySelector('[data-act=back]').onclick=()=>{current=dirname(current);selected=null;render();};root.querySelector('[data-act=up]').onclick=()=>{current=dirname(current);selected=null;render();};root.querySelector('[data-act=refresh]').onclick=render;
  root.querySelector('[data-act=newfolder]').onclick=async()=>{const n=prompt('フォルダ名');if(!n)return;await ensureFolder(current?current+'/'+n:n);render();};
@@ -23340,8 +23312,8 @@ async function openDirectory(){style();const win=createWindow({title:'Aurora Dir
 async function loadJSZip(){if(window.JSZip)return window.JSZip;await new Promise((resolve,reject)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';s.onload=resolve;s.onerror=()=>reject(new Error('ZIPライブラリを読み込めません。インターネット接続を確認してください。'));document.head.appendChild(s);});return window.JSZip;}
 async function zipFolder(path){try{const JSZip=await loadJSZip(),zip=new JSZip(),all=await allEntries();const items=all.filter(e=>e.path===path||e.path.startsWith(path+'/'));for(const e of items){const rel=e.path.slice(path.length+1);if(e.type==='folder')zip.folder(rel);else zip.file(rel,e.blob);}const blob=await zip.generateAsync({type:'blob',compression:'DEFLATE'});downloadBlob(blob,basename(path)+'.zip');}catch(e){alert('ZIP圧縮に失敗しました: '+e.message);}}
 async function extractZip(path){try{const e=await getEntry(path);if(!e||!e.blob)throw new Error('ZIPファイルが見つかりません');const JSZip=await loadJSZip(),zip=await JSZip.loadAsync(e.blob),base=path.replace(/\.zip$/i,'');for(const [name,item] of Object.entries(zip.files)){const dest=base+'/'+name;if(item.dir)await ensureFolder(dest);else{const blob=await item.async('blob');await saveBlob(dest,blob);}}alert('ZIPを解凍しました。');}catch(err){alert('ZIP解凍に失敗しました: '+err.message);}}
-async function openNoteForPath(path){const e=await getEntry(path);if(!e)return;let text='';try{text=await e.blob.text();}catch(_){}openAuroraNote(text,path);}
-function openAuroraNote(initial='',path=''){style();const win=createWindow({title:'Aurora Note'+(path?' - '+basename(path):''),icon:'📝',width:850,height:650,content:`<div class="hd-note"><div class="hd-toolbar"><button data-note-save>💾 保存</button><button data-note-saveas>名前を付けて保存</button><button data-note-open>📂 開く</button><span class="hd-muted" data-note-path>${esc(path||'未保存')}</span><input hidden type="file" data-note-file></div><textarea spellcheck="false" data-note-text></textarea></div>`});const c=getWindowContent(win);if(!c)return;const ta=c.querySelector('[data-note-text]');ta.value=initial;let current=path;c.querySelector('[data-note-save]').onclick=async()=>{if(!current){const n=prompt('保存するファイル名','新しいテキスト.txt');if(!n)return;current=n;}await saveBlob(current,new Blob([ta.value],{type:'text/plain;charset=utf-8'}));c.querySelector('[data-note-path]').textContent=current;alert('保存しました。');};c.querySelector('[data-note-saveas]').onclick=async()=>{const n=prompt('保存先のファイル名',current||'新しいテキスト.txt');if(!n)return;current=n;await saveBlob(current,new Blob([ta.value],{type:'text/plain;charset=utf-8'}));c.querySelector('[data-note-path]').textContent=current;alert('保存しました。');};c.querySelector('[data-note-open]').onclick=()=>c.querySelector('[data-note-file]').click();c.querySelector('[data-note-file]').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;ta.value=await f.text();current=f.name;c.querySelector('[data-note-path]').textContent=current;};}
+async function openNoteForPath(path){const e=await getEntry(path);if(!e)return;let text='';try{text=await e.blob.text();}catch(_){}openHorizonNote(text,path);}
+function openHorizonNote(initial='',path=''){style();const win=createWindow({title:'Horizon Note'+(path?' - '+basename(path):''),icon:'📝',width:850,height:650,content:`<div class="hd-note"><div class="hd-toolbar"><button data-note-save>💾 保存</button><button data-note-saveas>名前を付けて保存</button><button data-note-open>📂 開く</button><span class="hd-muted" data-note-path>${esc(path||'未保存')}</span><input hidden type="file" data-note-file></div><textarea spellcheck="false" data-note-text></textarea></div>`});const c=getWindowContent(win);if(!c)return;const ta=c.querySelector('[data-note-text]');ta.value=initial;let current=path;c.querySelector('[data-note-save]').onclick=async()=>{if(!current){const n=prompt('保存するファイル名','新しいテキスト.txt');if(!n)return;current=n;}await saveBlob(current,new Blob([ta.value],{type:'text/plain;charset=utf-8'}));c.querySelector('[data-note-path]').textContent=current;alert('保存しました。');};c.querySelector('[data-note-saveas]').onclick=async()=>{const n=prompt('保存先のファイル名',current||'新しいテキスト.txt');if(!n)return;current=n;await saveBlob(current,new Blob([ta.value],{type:'text/plain;charset=utf-8'}));c.querySelector('[data-note-path]').textContent=current;alert('保存しました。');};c.querySelector('[data-note-open]').onclick=()=>c.querySelector('[data-note-file]').click();c.querySelector('[data-note-file]').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;ta.value=await f.text();current=f.name;c.querySelector('[data-note-path]').textContent=current;};}
 function miniAppNormalize(raw){
  if(!raw||typeof raw!=='object')throw new Error('パッケージ形式が不正です');
  const app=raw.app||raw;
@@ -23682,10 +23654,10 @@ parent.postMessage({
  const wic=c.querySelector('[data-wic-mode]');
  [['[data-mini-image-file]','[data-iconbase]'],['[data-inst-image-file]','[data-inst-image]'],['[data-target-image-file]','[data-target-image]']].forEach(([input,output])=>{const f=c.querySelector(input),o=c.querySelector(output);if(f&&o)f.onchange=()=>{const file=f.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>o.value=String(reader.result||'');reader.readAsDataURL(file);};});
  c.querySelector('[data-preset="wic"]').onclick=()=>{
-  c.querySelector('[data-inst-name]').value='Aurora Demo Installer';c.querySelector('[data-inst-icon]').value='🛠️';c.querySelector('[data-inst-image]').value='';
-  c.querySelector('[data-inst-html]').value=`<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aurora Demo Setup</title><style>body{font-family:system-ui;margin:0;padding:22px;background:#121827;color:#f8fafc}main{max-width:560px;margin:auto;background:#202e43;border:1px solid #52647c;padding:22px;border-radius:16px}button{padding:12px 18px;border:0;border-radius:8px;background:#55b4ff;color:#081626;font-weight:700;cursor:pointer}button:disabled{opacity:.55;cursor:wait}.track{height:16px;background:#0b1422;border-radius:20px;overflow:hidden;margin:16px 0}.bar{height:100%;width:0;background:linear-gradient(90deg,#28c58b,#61c7ff);transition:width .25s}.status{min-height:24px;color:#b9d8ff}</style></head><body><main><h1>🛠️ Aurora Demo Setup</h1><p>Wincon Native Appのテストインストーラーです。</p><p>サンプルアプリをインストールします。</p><button id="install">インストール開始</button><div class="track"><div class="bar" id="bar"></div></div><div class="status" id="status">待機中</div></main><script>const btn=document.getElementById('install'),bar=document.getElementById('bar'),status=document.getElementById('status');btn.onclick=async()=>{btn.disabled=true;for(let i=0;i<=85;i+=17){bar.style.width=i+'%';status.textContent='準備中... '+i+'%';await new Promise(r=>setTimeout(r,260));}status.textContent='Winconにインストールを要求しています...';try{const id='install-'+Math.random().toString(36).slice(2);const onReply=e=>{if(e.source!==parent||e.data?.__winconMiniAppsReply!==id)return;removeEventListener('message',onReply);if(e.data.ok){bar.style.width='100%';status.textContent='インストールが完了しました。';}else{status.textContent='エラー: '+(e.data.error||'インストールに失敗しました');btn.disabled=false;}};addEventListener('message',onReply);parent.postMessage({__winconMiniApps:true,type:'install',data:{id,app:{name:'Aurora WIC Demo App',icon:'🌟',iconBase64:'',isgame:true,popup:false,html:'<!doctype html><html lang=ja><meta charset=utf-8><style>body{font-family:system-ui;padding:28px;background:#152238;color:white}button{padding:10px 16px}</style><h1>🌟 Aurora WIC Demo App</h1><p>Wincon Installer Utilityでインストールされました。</p><button onclick=\"this.textContent=\\'動作しています！\\'\">テスト</button></html>'}}},'*');}catch(e){status.textContent='エラー: '+e.message;btn.disabled=false;}};<\/script></body></html>`;
-  c.querySelector('[data-target-name]').value='Aurora WIC Demo App';c.querySelector('[data-target-icon]').value='🌟';c.querySelector('[data-target-image]').value='';c.querySelector('[data-target-popup]').value='false';c.querySelector('[data-target-game]').value='true';
-  c.querySelector('[data-target-html]').value=`<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font-family:system-ui;padding:28px;background:#152238;color:white}button{padding:10px 16px;border:0;border-radius:8px;background:#65b8ff}</style><h1>🌟 Aurora WIC Demo App</h1><p>Wincon Installer Utilityでインストールされたサンプルアプリです。</p><button id="test">テスト</button><p id="status">準備完了</p><script>document.getElementById('test').onclick=()=>document.getElementById('status').textContent='正常に動作しています！';<\/script></html>`;
+  c.querySelector('[data-inst-name]').value='Horizon Demo Installer';c.querySelector('[data-inst-icon]').value='🛠️';c.querySelector('[data-inst-image]').value='';
+  c.querySelector('[data-inst-html]').value=`<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Horizon Demo Setup</title><style>body{font-family:system-ui;margin:0;padding:22px;background:#121827;color:#f8fafc}main{max-width:560px;margin:auto;background:#202e43;border:1px solid #52647c;padding:22px;border-radius:16px}button{padding:12px 18px;border:0;border-radius:8px;background:#55b4ff;color:#081626;font-weight:700;cursor:pointer}button:disabled{opacity:.55;cursor:wait}.track{height:16px;background:#0b1422;border-radius:20px;overflow:hidden;margin:16px 0}.bar{height:100%;width:0;background:linear-gradient(90deg,#28c58b,#61c7ff);transition:width .25s}.status{min-height:24px;color:#b9d8ff}</style></head><body><main><h1>🛠️ Horizon Demo Setup</h1><p>Wincon Native Appのテストインストーラーです。</p><p>サンプルアプリをインストールします。</p><button id="install">インストール開始</button><div class="track"><div class="bar" id="bar"></div></div><div class="status" id="status">待機中</div></main><script>const btn=document.getElementById('install'),bar=document.getElementById('bar'),status=document.getElementById('status');btn.onclick=async()=>{btn.disabled=true;for(let i=0;i<=85;i+=17){bar.style.width=i+'%';status.textContent='準備中... '+i+'%';await new Promise(r=>setTimeout(r,260));}status.textContent='Winconにインストールを要求しています...';try{const id='install-'+Math.random().toString(36).slice(2);const onReply=e=>{if(e.source!==parent||e.data?.__winconMiniAppsReply!==id)return;removeEventListener('message',onReply);if(e.data.ok){bar.style.width='100%';status.textContent='インストールが完了しました。';}else{status.textContent='エラー: '+(e.data.error||'インストールに失敗しました');btn.disabled=false;}};addEventListener('message',onReply);parent.postMessage({__winconMiniApps:true,type:'install',data:{id,app:{name:'Horizon WIC Demo App',icon:'🌟',iconBase64:'',isgame:true,popup:false,html:'<!doctype html><html lang=ja><meta charset=utf-8><style>body{font-family:system-ui;padding:28px;background:#152238;color:white}button{padding:10px 16px}</style><h1>🌟 Horizon WIC Demo App</h1><p>Wincon Installer Utilityでインストールされました。</p><button onclick=\"this.textContent=\\'動作しています！\\'\">テスト</button></html>'}}},'*');}catch(e){status.textContent='エラー: '+e.message;btn.disabled=false;}};<\/script></body></html>`;
+  c.querySelector('[data-target-name]').value='Horizon WIC Demo App';c.querySelector('[data-target-icon]').value='🌟';c.querySelector('[data-target-image]').value='';c.querySelector('[data-target-popup]').value='false';c.querySelector('[data-target-game]').value='true';
+  c.querySelector('[data-target-html]').value=`<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{font-family:system-ui;padding:28px;background:#152238;color:white}button{padding:10px 16px;border:0;border-radius:8px;background:#65b8ff}</style><h1>🌟 Horizon WIC Demo App</h1><p>Wincon Installer Utilityでインストールされたサンプルアプリです。</p><button id="test">テスト</button><p id="status">準備完了</p><script>document.getElementById('test').onclick=()=>document.getElementById('status').textContent='正常に動作しています！';<\/script></html>`;
   c.querySelector('[data-inst-html]').value=localizeWicDemoHtml(c.querySelector('[data-inst-html]').value);
   c.querySelector('[data-target-html]').value=localizeWicDemoHtml(c.querySelector('[data-target-html]').value);
   wic.scrollIntoView({behavior:'smooth',block:'start'});
@@ -23729,7 +23701,7 @@ function openNativeApp(item){
   alert('アプリを起動できませんでした: '+(err?.message||err));
  }
 }
-window.openAuroraDirectory=openDirectory;window.openAuroraNote=openAuroraNote;window.openWinconMiniAppsBuilder=openMiniAppsBuilder;window.openWinconMiniAppsUtility=openMiniAppsUtility;window.openDiskUtility=openDiskUtility;window.openWinconNativeApp=openNativeApp;window.__winconLaunchNativeAppRecord=record=>{const normalized=miniAppNormalize({app:record,wiu:false});normalized.app.appId=String(record.id);openMiniApp(normalized);};
+window.openHorizonDirectory=openDirectory;window.openHorizonNote=openHorizonNote;window.openWinconMiniAppsBuilder=openMiniAppsBuilder;window.openWinconMiniAppsUtility=openMiniAppsUtility;window.openDiskUtility=openDiskUtility;window.openWinconNativeApp=openNativeApp;window.__winconLaunchNativeAppRecord=record=>{const normalized=miniAppNormalize({app:record,wiu:false});normalized.app.appId=String(record.id);openMiniApp(normalized);};
 // Restore WIC-installed apps into the normal Wincon app list.
 function restoreNativeApps(){
  getInstalled().forEach(a=>{
@@ -23742,7 +23714,7 @@ function restoreNativeApps(){
 }
 ensureBuiltins();restoreNativeApps();style();
 // Control Center adapts to the available viewport and scrolls internally.
-if(!document.getElementById('winconAuroraControlCenterStyle')){const ccStyle=document.createElement('style');ccStyle.id='winconAuroraControlCenterStyle';ccStyle.textContent=`
+if(!document.getElementById('winconHorizonControlCenterStyle')){const ccStyle=document.createElement('style');ccStyle.id='winconHorizonControlCenterStyle';ccStyle.textContent=`
 #controlCenter{box-sizing:border-box;width:min(360px,calc(100vw - 20px));max-width:calc(100vw - 20px);max-height:calc(100vh - 82px);max-height:calc(100dvh - 82px);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;padding:14px;}
 #controlCenter>*{max-width:100%;box-sizing:border-box;}
 #controlCenter .cc-card{min-width:0;overflow-wrap:anywhere;}
@@ -23763,7 +23735,7 @@ try{if(typeof renderMenu==='function')renderMenu();}catch(_){}
 
 /* Disabled controls: make every disabled control visibly and functionally unavailable. */
 const style=document.createElement('style');
-style.id='wincon12-Aurora-final-polish';
+style.id='wincon12-horizon-final-polish';
 style.textContent=`
 button:disabled,button[disabled],input:disabled,input[disabled],select:disabled,select[disabled],textarea:disabled,textarea[disabled],.action:disabled,.menu-item:disabled{
  opacity:.42!important;filter:grayscale(.85)!important;cursor:not-allowed!important;pointer-events:none!important;box-shadow:none!important;transform:none!important;
@@ -23792,11 +23764,11 @@ button:disabled:hover,.action:disabled:hover{background:inherit!important;color:
 #menu .menu-item:hover{filter:brightness(1.2)!important;border-color:#ffffff66!important;}
 #menu .menu-item:focus-visible{outline:2px solid #75baff!important;outline-offset:2px!important;}
 #menu .wincon-menu-search{position:sticky!important;top:-16px!important;margin:-16px 0 8px!important;border-radius:0!important;background:#303030!important;z-index:3!important;}
-#wincon10AuroraProcess{z-index:2147483646!important;background:radial-gradient(ellipse at 50% 28%,#25344b 0%,#121722 48%,#070a10 100%)!important;}
-#wincon10AuroraProcess .wincon10-Aurora-process-inner{width:min(480px,calc(100vw - 44px))!important;}
-#wincon10AuroraProcess .wincon10-Aurora-logo{width:126px!important;height:126px!important;margin-bottom:18px!important;}
-#wincon10AuroraProcess .wincon10-Aurora-progress{position:fixed!important;left:50%!important;bottom:14vh!important;transform:translateX(-50%)!important;width:min(280px,65vw)!important;height:4px!important;margin:0!important;background:#ffffff24!important;}
-#wincon10AuroraProcess .wincon10-Aurora-progress-bar{background:linear-gradient(90deg,#fff,#9bc9ff)!important;box-shadow:0 0 14px #9bc9ff88!important;}
+#wincon10HorizonProcess{z-index:2147483646!important;background:radial-gradient(ellipse at 50% 28%,#25344b 0%,#121722 48%,#070a10 100%)!important;}
+#wincon10HorizonProcess .wincon10-Horizon-process-inner{width:min(480px,calc(100vw - 44px))!important;}
+#wincon10HorizonProcess .wincon10-Horizon-logo{width:126px!important;height:126px!important;margin-bottom:18px!important;}
+#wincon10HorizonProcess .wincon10-Horizon-progress{position:fixed!important;left:50%!important;bottom:14vh!important;transform:translateX(-50%)!important;width:min(280px,65vw)!important;height:4px!important;margin:0!important;background:#ffffff24!important;}
+#wincon10HorizonProcess .wincon10-Horizon-progress-bar{background:linear-gradient(90deg,#fff,#9bc9ff)!important;box-shadow:0 0 14px #9bc9ff88!important;}
 #wincon12PowerScreen{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;flex-direction:column;background:#05070b;color:#f8fafc;font-family:'Segoe UI',system-ui,sans-serif;user-select:none;}
 #wincon12PowerScreen .power-logo{width:126px;height:126px;object-fit:contain;display:block;}
 #wincon12PowerScreen .power-brand,#wincon12PowerScreen .power-caption{display:none!important;}
@@ -24043,7 +24015,7 @@ function launchItem(item){
   case 'language-settings':window.openWinconLanguageSettings?.();break;
   case 'winconAppearance':window.openAppearanceAccessibility?.();break;
   case 'window':openTestWindow();break; case 'coreservice':openCoreService();break; case 'popup':openTestPopup();break;
-  case 'file':case 'diskutility':openDiskUtility();break;case 'wincon-hints':window.openWinconHints?.();break;case 'wincon-game-mode':window.openWinconGameMode?.();break;case 'Aurora-directory':openAuroraDirectory();break;case 'Aurora-note':openAuroraNote();break;
+  case 'file':case 'diskutility':openDiskUtility();break;case 'wincon-hints':window.openWinconHints?.();break;case 'wincon-game-mode':window.openWinconGameMode?.();break;case 'horizon-directory':openHorizonDirectory();break;case 'horizon-note':openHorizonNote();break;
   case 'miniapps-builder':openWinconMiniAppsBuilder();break;case 'miniapps-utility':openWinconMiniAppsUtility();break;
   case 'wincon-native-app':if(typeof window.openWinconNativeApp==='function')window.openWinconNativeApp(item);break;
   case 'task':openTaskManager();break;case 'settings':openSystemSettings(false);break;case 'recovery':openRecovery();break;
@@ -24089,13 +24061,31 @@ function iconNode(item,large=false){
 function renderStartMenu(){
  const menu=$('#menu');if(!menu)return;
  const t=key=>window.WinconI18n?.t?.(key)||key;
+ if(!document.getElementById('w12-start-search-floating-style')){
+  const style=document.createElement('style');style.id='w12-start-search-floating-style';style.textContent=`
+   #menu .w12-start-search-wrap{position:relative;display:flex;align-items:stretch;gap:0;margin:0 0 8px;z-index:30}
+   #menu .w12-start-search{flex:1;min-width:0;margin:0;height:36px}
+   #menu .w12-start-search-go{width:38px;flex:0 0 38px;border:1px solid #555;border-left:0;background:#343434;color:#fff;font-size:21px;cursor:pointer}
+   #menu .w12-start-search-go:hover{background:#1769aa}
+   #menu .w12-start-search-results{position:absolute;top:calc(100% + 5px);left:0;right:0;max-height:min(52vh,390px);overflow:auto;background:#252525;border:1px solid #555;box-shadow:0 10px 28px #0009;z-index:9999;padding:4px;display:flex;flex-direction:column;gap:2px}
+   #menu .w12-start-search-results[hidden]{display:none!important}
+   #menu .w12-start-search-result{display:flex;align-items:center;gap:10px;width:100%;min-height:42px;padding:5px 8px;border:0;background:transparent;color:#fff;text-align:left;cursor:pointer}
+   #menu .w12-start-search-result:hover,#menu .w12-start-search-result:focus{background:#3b3b3b;outline:1px solid #1683d8}
+   #menu .w12-start-search-result-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+   #menu .w12-start-search-empty{padding:12px;color:#bbb;font-size:12px}
+  `;document.head.appendChild(style);
+ }
  const items=visibleMenuItems();
  const shell=document.createElement('div');shell.className='w12-start-shell';
  const rail=document.createElement('div');rail.className='w12-start-rail';
  rail.innerHTML='<div class="w12-start-rail-top">☰</div><div class="w12-start-rail-bottom">Wincon</div>';
  const listPane=document.createElement('section');listPane.className='w12-start-list-pane';
  const heading=document.createElement('div');heading.className='w12-start-heading';heading.textContent=t('allApps');
- const search=document.createElement('input');search.className='w12-start-search';search.type='search';search.placeholder=t('searchApps');search.setAttribute('aria-label',t('searchApps'));
+ const searchWrap=document.createElement('div');searchWrap.className='w12-start-search-wrap';
+ const search=document.createElement('input');search.className='w12-start-search';search.type='search';search.placeholder=t('searchApps');search.setAttribute('aria-label',t('searchApps'));search.autocomplete='off';
+ const searchGo=document.createElement('button');searchGo.type='button';searchGo.className='w12-start-search-go';searchGo.textContent='→';searchGo.title=t('searchApps');searchGo.setAttribute('aria-label',t('searchApps'));
+ const searchResults=document.createElement('div');searchResults.className='w12-start-search-results';searchResults.hidden=true;searchResults.setAttribute('role','listbox');
+ searchWrap.append(search,searchGo,searchResults);
  const translatedTitle=item=>window.WinconAppTitle?.(item)||item.title||'名称未設定';
  const list=document.createElement('div');list.className='w12-start-list';
  const listButtons=[];
@@ -24108,8 +24098,33 @@ function renderStartMenu(){
   list.appendChild(b);listButtons.push(b);
  }
  const noMatch=document.createElement('div');noMatch.className='w12-start-no-match';noMatch.textContent=t('noAppMatches');noMatch.hidden=true;list.appendChild(noMatch);
- search.addEventListener('input',()=>{let n=0;for(const b of listButtons){const ok=b.textContent.toLocaleLowerCase().includes(search.value.trim().toLocaleLowerCase());b.hidden=!ok;b.style.display=ok?"flex":"none";if(ok)n++;}noMatch.hidden=n!==0;});
- listPane.append(heading,search,list);
+ // Search is explicit: Enter or the arrow button commits the query and opens a floating result panel.
+ const searchableItems=listButtons.map(b=>({button:b,item:b.__winconItem,text:String([b.__winconItem?.title,b.__winconItem?.name,b.__winconItem?.id,b.__winconItem?.icon,b.textContent].filter(Boolean).join(' ')).normalize('NFKC').toLocaleLowerCase()}));
+ function closeSearchResults(){searchResults.hidden=true;searchResults.replaceChildren();search.removeAttribute('aria-expanded');}
+ function commitSearch(){
+  const q=String(search.value||'').normalize('NFKC').toLocaleLowerCase().trim();
+  searchResults.replaceChildren();
+  if(!q){closeSearchResults();return;}
+  const matches=searchableItems.filter(entry=>entry.text.includes(q)).slice(0,40);
+  if(!matches.length){const empty=document.createElement('div');empty.className='w12-start-search-empty';empty.textContent=t('noAppMatches');searchResults.appendChild(empty);}
+  else for(const entry of matches){
+   const result=document.createElement('button');result.type='button';result.className='w12-start-search-result';result.setAttribute('role','option');
+   result.append(iconNode(entry.item),Object.assign(document.createElement('span'),{className:'w12-start-search-result-name',textContent:translatedTitle(entry.item)}));
+   result.addEventListener('click',()=>{closeSearchResults();menu.style.display='none';launchItem(entry.item);});
+   searchResults.appendChild(result);
+  }
+  searchResults.hidden=false;search.setAttribute('aria-expanded','true');
+ }
+ searchGo.addEventListener('click',commitSearch);
+ search.addEventListener('keydown',event=>{
+  if(event.key==='Enter'){event.preventDefault();commitSearch();}
+  else if(event.key==='Escape'){event.preventDefault();closeSearchResults();}
+ });
+ search.addEventListener('input',()=>{if(searchResults.hidden)return;});
+ if(window.__WINCON12_START_SEARCH_OUTSIDE__)document.removeEventListener('pointerdown',window.__WINCON12_START_SEARCH_OUTSIDE__);
+ window.__WINCON12_START_SEARCH_OUTSIDE__=event=>{if(!searchWrap.contains(event.target))closeSearchResults();};
+ document.addEventListener('pointerdown',window.__WINCON12_START_SEARCH_OUTSIDE__);
+ listPane.append(heading,searchWrap,list);
  const tilePane=document.createElement('section');tilePane.className='w12-start-tile-pane';
  const tileHeading=document.createElement('div');tileHeading.className='w12-start-tile-heading';tileHeading.textContent=t('pinned');tilePane.appendChild(tileHeading);
  const grid=document.createElement('div');grid.className='w12-start-tile-grid';
@@ -24288,7 +24303,7 @@ console.log('[Wincon] Start menu and Sail Browser improvements loaded');
 </script>
 
 <script>
-/* Wincon 13.2 Patch 1 - per-user storage isolation and guest cleanup */
+/* Wincon 13.0.1 Beta - per-user storage isolation and guest cleanup */
 (function(){
  'use strict';
  const proto=Storage.prototype;
@@ -24302,7 +24317,7 @@ console.log('[Wincon] Start menu and Sail Browser improvements loaded');
   'wincon12_users','wincon12_selected_user','wincon10_user','wincon10_session',
   'winconMenuItems','winconEnterpriseApps','winconMiniAppsInstalled','winconNativeApps','winconInstalledMiniApps',
   'winconSailInstalledWebApps','wincon12_oobe_migration','wincon12_oobe_defaults','wincon12_oobe_password_configured',
-  'wincon10_oobe_completed','winconLastPowerAction'
+  'wincon10_oobe_completed','wincon10_settings','winconLastPowerAction'
  ]);
  const isLocal=storage=>storage===window.localStorage;
  const scope=()=>{try{return sessionStorage.getItem('wincon12_storage_scope')||'';}catch(_){return '';}};
@@ -24391,7 +24406,7 @@ console.log('[Wincon] Start menu and Sail Browser improvements loaded');
 
 <script>
 /* =========================================================
-   Wincon 13.2 PATCH 3 - SERVICE WORKER UPDATE APP
+   WINCON 12.2 PATCH 3 - SERVICE WORKER UPDATE APP
    Update flow: SW check -> cache delete -> reload -> rebuild cache
 ========================================================= */
 (() => {
@@ -24426,7 +24441,7 @@ console.log('[Wincon] Start menu and Sail Browser improvements loaded');
     updateHistory:["更新履歴（直近30件）","Update history (latest 30)","更新历史（最近30条）","更新記錄（最近30筆）","업데이트 기록 (최근 30개)","سجل التحديثات (آخر 30)"],
     updateNoHistory:["確認履歴はありません。","No update checks yet.","没有更新检查记录。","尚無更新檢查記錄。","업데이트 확인 기록이 없습니다.","لا توجد عمليات تحقق سابقة."],
     updateNote:["更新は自動適用されません。更新を確認してから明示的に適用してください。","Updates are not installed automatically. Check first, then apply them explicitly.","更新不会自动安装。请先检查，再手动应用。","更新不會自動安裝。請先檢查，再手動套用。","업데이트는 자동으로 설치되지 않습니다. 먼저 확인한 뒤 직접 적용하세요.","لا تُطبّق التحديثات تلقائياً. تحقّق منها ثم طبّقها يدوياً."],
-    progressBrand:["12 Aurora · ソフトウェア更新","12 Aurora · Software Update","12 Aurora · 软件更新","12 Aurora · 軟體更新","12 Aurora · 소프트웨어 업데이트","12 Aurora · تحديث البرنامج"],
+    progressBrand:["13 Aurora · ソフトウェア更新","13 Aurora · Software Update","13 Aurora · 软件更新","13 Aurora · 軟體更新","13 Aurora · 소프트웨어 업데이트","13 Aurora · تحديث البرنامج"],
     progressChecking:["アップデートを確認しています...","Checking for updates...","正在检查更新...","正在檢查更新...","업데이트 확인 중...","جارٍ التحقق من التحديثات..."],
     progressCheckDetail:["システム構成と Service Worker の状態を確認しています","Checking system configuration and Service Worker status","正在检查系统配置和 Service Worker 状态","正在檢查系統設定與 Service Worker 狀態","시스템 구성 및 Service Worker 상태 확인 중","جارٍ التحقق من إعدادات النظام وحالة Service Worker"],
     progressCheckingWorker:["Service Worker の登録情報と更新日時を確認しています","Checking Service Worker registration and update timestamp","正在检查 Service Worker 注册信息和更新时间","正在檢查 Service Worker 註冊資訊與更新時間","Service Worker 등록 정보와 업데이트 시간 확인 중","جارٍ التحقق من تسجيل Service Worker ووقت تحديثه"],
@@ -24495,7 +24510,7 @@ console.log('[Wincon] Start menu and Sail Browser improvements loaded');
   function setProgress(screen, value, status, detail, remaining) {
     if (!screen || !screen.isConnected) return;
     const bar = screen.querySelector("#winconPatch3ProgressBar");
-    const root = screen.querySelector(".wincon10-Aurora-progress");
+    const root = screen.querySelector(".wincon10-Horizon-progress");
     const statusNode = screen.querySelector("#winconPatch3Status");
     const detailNode = screen.querySelector("#winconPatch3Detail");
     const etaNode = screen.querySelector("#winconPatch3ETA");
@@ -24531,29 +24546,29 @@ console.log('[Wincon] Start menu and Sail Browser improvements loaded');
 
   function showProgressScreen(status, detail, progress, remaining) {
     try {
-      if (typeof installAuroraProcessCSS === "function") {
-        installAuroraProcessCSS();
+      if (typeof installHorizonProcessCSS === "function") {
+        installHorizonProcessCSS();
       }
     } catch (_) {}
 
-    const old = document.getElementById("wincon10AuroraProcess");
+    const old = document.getElementById("wincon10HorizonProcess");
     if (old) old.remove();
 
     const screen = document.createElement("div");
-    screen.id = "wincon10AuroraProcess";
+    screen.id = "wincon10HorizonProcess";
     screen.innerHTML = `
-      <div class="wincon10-Aurora-process-inner w12-patch3-update-inner">
-        <img src="wincon.png" onerror="this.style.display='none'" class="wincon10-Aurora-logo" draggable="false"
+      <div class="wincon10-Horizon-process-inner w12-patch3-update-inner">
+        <img src="wincon.png" onerror="this.style.display='none'" class="wincon10-Horizon-logo" draggable="false"
              onerror="this.style.display='none'">
-        <div class="wincon10-Aurora-brand">Wincon</div>
-        <div class="wincon10-Aurora-version">${updateText("progressBrand")}</div>
-        <div class="wincon10-Aurora-progress" role="progressbar"
+        <div class="wincon10-Horizon-brand">Wincon</div>
+        <div class="wincon10-Horizon-version">${updateText("progressBrand")}</div>
+        <div class="wincon10-Horizon-progress" role="progressbar"
              aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progress}">
-          <div class="wincon10-Aurora-progress-bar" id="winconPatch3ProgressBar"
+          <div class="wincon10-Horizon-progress-bar" id="winconPatch3ProgressBar"
                style="width:${progress}%"></div>
         </div>
-        <div class="wincon10-Aurora-status" id="winconPatch3Status">${status}</div>
-        <div class="wincon10-Aurora-substatus" id="winconPatch3Detail">${detail}</div>
+        <div class="wincon10-Horizon-status" id="winconPatch3Status">${status}</div>
+        <div class="wincon10-Horizon-substatus" id="winconPatch3Detail">${detail}</div>
         <div class="w12-patch3-update-eta" id="winconPatch3ETA">${remaining}</div>
       </div>`;
     document.body.appendChild(screen);
@@ -24624,9 +24639,9 @@ console.log('[Wincon] Start menu and Sail Browser improvements loaded');
       #w12Patch3RemoteRelease[hidden]{display:none}
       #w12Patch3UpdateHistory{max-height:150px;overflow:auto;font-size:12px}
       .w12-patch3-update-eta{margin-top:14px;font-size:13px;color:#aeb7c4;letter-spacing:.02em}
-      .w12-patch3-update-inner .wincon10-Aurora-status{margin-top:18px}
-      .w12-patch3-update-inner .wincon10-Aurora-substatus{margin-top:8px}
-      .w12-patch3-update-inner .wincon10-Aurora-progress{margin-top:34px}
+      .w12-patch3-update-inner .wincon10-Horizon-status{margin-top:18px}
+      .w12-patch3-update-inner .wincon10-Horizon-substatus{margin-top:8px}
+      .w12-patch3-update-inner .wincon10-Horizon-progress{margin-top:34px}
     `;
     document.head.appendChild(style);
   }
@@ -24767,9 +24782,9 @@ console.log('[Wincon] Start menu and Sail Browser improvements loaded');
         updateText("progressSuccessDetail"), updateText("progressAboutRestart"));
       await wait(5000);
       window.__WINCON_UPDATE_REBUILD_RUNNING__ = false;
-      if (typeof startAuroraBootFlow === "function") {
+      if (typeof startHorizonBootFlow === "function") {
         window.__WINCON10_BOOT_RUNNING__ = false;
-        startAuroraBootFlow();
+        startHorizonBootFlow();
       } else {
         screen.remove();
       }
@@ -24783,9 +24798,9 @@ console.log('[Wincon] Start menu and Sail Browser improvements loaded');
       setProgress(screen, 100, updateText("progressFailed"), error?.message || updateText("updateFailed"), updateText("progressNormalFallback"));
       await wait(2200);
       window.__WINCON_UPDATE_REBUILD_RUNNING__ = false;
-      if (typeof startAuroraBootFlow === "function") {
+      if (typeof startHorizonBootFlow === "function") {
         window.__WINCON10_BOOT_RUNNING__ = false;
-        startAuroraBootFlow();
+        startHorizonBootFlow();
       } else {
         screen.remove();
       }
@@ -24826,7 +24841,7 @@ console.log('[Wincon] Start menu and Sail Browser improvements loaded');
   }
 
   function currentReleaseInfo() {
-    return parseReleaseInfo(`<meta name="wincon-version" content="${String(window.WINCON_RELEASE_STRING || "Stable 13.0")}"><meta name="wincon-product" content="${String(window.WINCON_PRODUCT_NAME || "Wincon 13 Aurora")}">`);
+    return parseReleaseInfo(`<meta name="wincon-version" content="${String(window.WINCON_RELEASE_STRING || "Beta 13.0.1")}"><meta name="wincon-product" content="${String(window.WINCON_PRODUCT_NAME || "Wincon 13 Aurora")}">`);
   }
 
   function readUpdateHistory() {
@@ -25022,7 +25037,7 @@ console.log('[Wincon] Start menu and Sail Browser improvements loaded');
     const button = win.querySelector("#w12Patch3UpdateButton");
     const checkButton = win.querySelector("#w12Patch3CheckButton");
     const developerButton = win.querySelector("#w12Patch3DeveloperButton");
-    win.querySelector("#w12Patch3CurrentVersion").textContent = window.WINCON_RELEASE_STRING || "Stable 13.0";
+    win.querySelector("#w12Patch3CurrentVersion").textContent = window.WINCON_RELEASE_STRING || "Beta 13.0.1";
     win.querySelector("#w12Patch3ProductName").textContent = window.WINCON_PRODUCT_NAME || "Wincon 13 Aurora";
     renderUpdateHistory(win);
     refreshServiceWorkerStatus(win);
@@ -25071,8 +25086,8 @@ console.log('[Wincon] Start menu and Sail Browser improvements loaded');
 
   function isOOBEIncomplete() {
     try {
-      return typeof astRead === "function" && typeof Aurora_KEYS !== "undefined"
-        ? !astRead(Aurora_KEYS.oobeCompleted, false)
+      return typeof astRead === "function" && typeof Horizon_KEYS !== "undefined"
+        ? !astRead(Horizon_KEYS.oobeCompleted, false)
         : localStorage.getItem("wincon10_oobe_completed") !== "true";
     } catch (error) {
       console.error("[Wincon Update] OOBE state could not be read", error);
@@ -25080,10 +25095,10 @@ console.log('[Wincon] Start menu and Sail Browser improvements loaded');
     }
   }
 
-  if (typeof window.startAuroraBootFlow === "function" && !window.__WINCON_PRE_OOBE_UPDATE_GATE__) {
+  if (typeof window.startHorizonBootFlow === "function" && !window.__WINCON_PRE_OOBE_UPDATE_GATE__) {
     window.__WINCON_PRE_OOBE_UPDATE_GATE__ = true;
-    const startBoot = window.startAuroraBootFlow;
-    window.startAuroraBootFlow = function(...args) {
+    const startBoot = window.startHorizonBootFlow;
+    window.startHorizonBootFlow = function(...args) {
       if (sessionStorage.getItem(PENDING_KEY) === "rebuild") {
         rebuildAfterReload();
         return;
@@ -25121,7 +25136,7 @@ console.log('[Wincon] Start menu and Sail Browser improvements loaded');
 
   function checkDailyUpdatesAfterLogin() {
     const dailyTimer = setInterval(() => {
-      if (typeof window.isAuroraLoggedIn !== "function" || !window.isAuroraLoggedIn()) return;
+      if (typeof window.isHorizonLoggedIn !== "function" || !window.isHorizonLoggedIn()) return;
       const date = new Date();
       const today = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
       try {
@@ -25159,7 +25174,7 @@ console.log('[Wincon] Start menu and Sail Browser improvements loaded');
   }, 250);
   setTimeout(() => clearInterval(registerTimer), 15000);
 
-  // On the first reload, regenerate cache with the same Aurora progress-gauge design.
+  // On the first reload, regenerate cache with the same Horizon progress-gauge design.
   const startRebuild = () => rebuildAfterReload();
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", startRebuild, { once: true });
@@ -25244,13 +25259,13 @@ console.log('[Wincon] Start menu and Sail Browser improvements loaded');
   safeRemoveLogin();
  }
  window.openRecovery=openRecoveryFixed;
- if(typeof window.showAuroraLogin==='function'&&!window.__W12_RECOVERY_LOGIN_GUARD__){
-  window.__W12_RECOVERY_LOGIN_GUARD__=true;const old=window.showAuroraLogin;
-  window.showAuroraLogin=function(...args){if(window[RECOVERY_ACTIVE]){safeRemoveLogin();return;}return old.apply(this,args);};
+ if(typeof window.showHorizonLogin==='function'&&!window.__W12_RECOVERY_LOGIN_GUARD__){
+  window.__W12_RECOVERY_LOGIN_GUARD__=true;const old=window.showHorizonLogin;
+  window.showHorizonLogin=function(...args){if(window[RECOVERY_ACTIVE]){safeRemoveLogin();return;}return old.apply(this,args);};
  }
- if(typeof window.continueAuroraAfterLogin==='function'&&!window.__W12_RECOVERY_CONTINUE_GUARD__){
-  window.__W12_RECOVERY_CONTINUE_GUARD__=true;const old=window.continueAuroraAfterLogin;
-  window.continueAuroraAfterLogin=function(...args){if(window[RECOVERY_ACTIVE]){safeRemoveLogin();return;}return old.apply(this,args);};
+ if(typeof window.continueHorizonAfterLogin==='function'&&!window.__W12_RECOVERY_CONTINUE_GUARD__){
+  window.__W12_RECOVERY_CONTINUE_GUARD__=true;const old=window.continueHorizonAfterLogin;
+  window.continueHorizonAfterLogin=function(...args){if(window[RECOVERY_ACTIVE]){safeRemoveLogin();return;}return old.apply(this,args);};
  }
  const loginObserver=new MutationObserver(()=>{if(window[RECOVERY_ACTIVE])safeRemoveLogin();});
  loginObserver.observe(document.documentElement,{childList:true,subtree:true});
@@ -25487,7 +25502,7 @@ console.log('[Wincon] Start menu and Sail Browser improvements loaded');
  if(!ensureMediaPlayerEntry()){
   let n=0;const t=setInterval(()=>{if(ensureMediaPlayerEntry()||++n>=60)clearInterval(t);},250);
  }
- // Expose a predictable entry point for Aurora Directory's audio/video associations.
+ // Expose a predictable entry point for Horizon Directory's audio/video associations.
  window.openMediaPlayer=window.openWinconMediaPlayer;
  // The Start menu's lexical launchItem may retain its original dispatcher; intercept only this app.
  document.addEventListener('click',e=>{
@@ -25504,25 +25519,25 @@ console.log('[Wincon] Start menu and Sail Browser improvements loaded');
 
  // 2) Make kiosk login deterministic: evaluate the authenticated session user,
  // then launch only the selected app after the normal desktop boot has settled.
- function getLoggedInAuroraUser(){
+ function getLoggedInHorizonUser(){
   try{
-   const session=typeof getAuroraSession==='function'?getAuroraSession():null;
-   const users=typeof getAuroraUsers==='function'?getAuroraUsers():[];
+   const session=typeof getHorizonSession==='function'?getHorizonSession():null;
+   const users=typeof getHorizonUsers==='function'?getHorizonUsers():[];
    if(!session?.userId)return null;
    return users.find(u=>u&&String(u.id)===String(session.userId))||null;
   }catch(e){console.warn('[Kiosk] user lookup failed',e);return null;}
  }
  function launchKioskForCurrentUser(){
-  const user=getLoggedInAuroraUser();
+  const user=getLoggedInHorizonUser();
   if(!user?.kioskMode||window.__W12_KIOSK_ACTIVE__)return false;
   if(typeof window.__W12_ENTER_KIOSK_MODE__!=='function')return false;
   return window.__W12_ENTER_KIOSK_MODE__(user);
  }
- const prevContinue=window.continueAuroraAfterLogin;
+ const prevContinue=window.continueHorizonAfterLogin;
  if(typeof prevContinue==='function'&&!window.__W12_KIOSK_LOGIN_HOOK_V2__){
   window.__W12_KIOSK_LOGIN_HOOK_V2__=true;
-  window.continueAuroraAfterLogin=function(...args){
-   const user=getLoggedInAuroraUser();
+  window.continueHorizonAfterLogin=function(...args){
+   const user=getLoggedInHorizonUser();
    if(user?.kioskMode){
     if(window.__WINCON12_LOCK_CLOCK__){clearInterval(window.__WINCON12_LOCK_CLOCK__);window.__WINCON12_LOCK_CLOCK__=null;}
     document.getElementById('wincon10LoginOverlay')?.remove();
@@ -25634,7 +25649,7 @@ console.log('[Wincon] Start menu and Sail Browser improvements loaded');
   }
  }
  function openTerminal(){
-  const w=createWindow('RE Terminal',`<div class="re-terminal"><div class="re-terminal-output" data-output>Wincon 13 Aurora Recovery Environment [Version 13.0]\nこのターミナルはRE専用です。\nhelp と入力するとコマンド一覧を表示します。\n</div><form class="re-terminal-form" data-form><label>RE&gt;</label><input data-input type="text" autocomplete="off" spellcheck="false" aria-label="コマンド入力"><button type="submit">実行</button></form><div class="re-terminal-hint">Enterキーで実行 · help / clear / status / safe / rebuild / exit</div></div>`);
+  const w=createWindow('RE Terminal',`<div class="re-terminal"><div class="re-terminal-output" data-output>Wincon 13 Aurora Recovery Environment [Version 13.0.1]\nこのターミナルはRE専用です。\nhelp と入力するとコマンド一覧を表示します。\n</div><form class="re-terminal-form" data-form><label>RE&gt;</label><input data-input type="text" autocomplete="off" spellcheck="false" aria-label="コマンド入力"><button type="submit">実行</button></form><div class="re-terminal-hint">Enterキーで実行 · help / clear / status / safe / rebuild / exit</div></div>`);
   if(!w)return;
   const output=w.querySelector('[data-output]'),input=w.querySelector('[data-input]'),form=w.querySelector('[data-form]');
   const write=text=>{output.textContent+=String(text)+'\n';output.scrollTop=output.scrollHeight};
@@ -25645,7 +25660,7 @@ console.log('[Wincon] Start menu and Sail Browser improvements loaded');
  function openRecovery(){
   if(active)return;active=true;styles();root()?.remove();
   const r=document.createElement('main');r.id=ID;
-  r.innerHTML=`<div class="re-shell"><div class="re-top"><div><div style="font-size:12px;letter-spacing:.16em;font-weight:700">Wincon 13 · Aurora</div><h1>回復環境</h1><p>メインのWinconとは独立した回復セッションです。<br>ウィンドウとタスク管理はRE専用です。</p></div><div style="text-align:right;font-size:12px">RECOVERY ENVIRONMENT<br>ISOLATED SESSION</div></div><div class="re-actions"><button type="button" data-action="terminal">⌨　RE Terminal<br><small>独立した診断コンソール</small></button><button type="button" data-action="safe">▣　セーフブート<br><small>最小構成で今回の起動を開始</small></button><button type="button" data-action="rebuild">⚙　ブート設定を再構築<br><small>保存された起動設定を解除</small></button><button type="button" data-action="exit">↩　通常起動へ戻る<br><small>回復環境を終了</small></button></div><section class="re-status"><b>回復ステータス</b><p>表示方式: 通常表示（画像・文字・画面効果の加工なし）</p><p>Winconのタスクバー・メニュー・ロック画面・通常ウィンドウ管理は使用しません。</p></section></div><div class="re-windows"></div><div class="re-taskstrip"></div>`;
+  r.innerHTML=`<div class="re-shell"><div class="re-top"><div><div style="font-size:12px;letter-spacing:.16em;font-weight:700">WINCON 12 · HORIZON</div><h1>回復環境</h1><p>メインのWinconとは独立した回復セッションです。<br>ウィンドウとタスク管理はRE専用です。</p></div><div style="text-align:right;font-size:12px">RECOVERY ENVIRONMENT<br>ISOLATED SESSION</div></div><div class="re-actions"><button type="button" data-action="terminal">⌨　RE Terminal<br><small>独立した診断コンソール</small></button><button type="button" data-action="safe">▣　セーフブート<br><small>最小構成で今回の起動を開始</small></button><button type="button" data-action="rebuild">⚙　ブート設定を再構築<br><small>保存された起動設定を解除</small></button><button type="button" data-action="exit">↩　通常起動へ戻る<br><small>回復環境を終了</small></button></div><section class="re-status"><b>回復ステータス</b><p>表示方式: 通常表示（画像・文字・画面効果の加工なし）</p><p>Winconのタスクバー・メニュー・ロック画面・通常ウィンドウ管理は使用しません。</p></section></div><div class="re-windows"></div><div class="re-taskstrip"></div>`;
   document.body.appendChild(r);
   r.addEventListener('click',e=>{const b=e.target.closest('button[data-action]');if(!b)return;switch(b.dataset.action){case'terminal':openTerminal();break;case'safe':try{sessionStorage.setItem('wincon12_safe_boot_once_v1','1');location.reload()}catch(err){alert(err.message)}break;case'rebuild':if(confirm('保存された起動HTMLとセーフブート設定を解除し、Web / Service Workerから起動しますか？')){try{localStorage.removeItem('wincon12_recovery_boot_source_v1');localStorage.removeItem('wincon12_recovery_boot_mode_v1');sessionStorage.removeItem('wincon12_safe_boot_once_v1');location.reload()}catch(err){alert(err.message)}}break;case'exit':closeRecovery();location.reload();break;}});
  }
@@ -25657,7 +25672,7 @@ console.log('[Wincon] Start menu and Sail Browser improvements loaded');
 </script>
 
 <script>
-/* Wincon Aurora: Kiosk + Module Center Next / App Clip UI */
+/* Wincon Horizon: Kiosk + Module Center Next / App Clip UI */
 (()=>{
  'use strict';
  if(window.__W12_STORE_NEXT_V1__)return;window.__W12_STORE_NEXT_V1__=true;
@@ -25666,7 +25681,7 @@ console.log('[Wincon] Start menu and Sail Browser improvements loaded');
  const getApps=()=>Array.isArray(window.storeApps)?window.storeApps:[];
  const versionParts=v=>String(v||'0').split('.').map(x=>parseInt(x,10)||0);
  const compareVersion=(a,b)=>{const x=versionParts(a),y=versionParts(b);for(let i=0;i<Math.max(x.length,y.length);i++){const d=(x[i]||0)-(y[i]||0);if(d)return d;}return 0;};
- const getWinconVersion=()=>String(window.WINCON_VERSION||document.documentElement.dataset.winconVersion||'13.0');
+ const getWinconVersion=()=>String(window.WINCON_VERSION||document.documentElement.dataset.winconVersion||'13.0.1');
  const appIcon=(a,size=48)=>a.iconImage?`<img src="${esc(a.iconImage)}" style="width:${size}px;height:${size}px;object-fit:contain;border-radius:10px">`:`<span style="font-size:${Math.round(size*.72)}px">${esc(a.icon||'📦')}</span>`;
  const isGame=a=>a.isGame===true||a.isGame==='true';
  const isClip=a=>a.appClipEnabled===true||a.appClipEnabled==='true';
@@ -25675,7 +25690,7 @@ console.log('[Wincon] Start menu and Sail Browser improvements loaded');
  function cleanupExpiredClips(){try{const items=typeof menuItems!=='undefined'&&Array.isArray(menuItems)?menuItems:[];let changed=false;for(let i=items.length-1;i>=0;i--){const x=items[i];if(x&&x.appClip===true&&x.expiresAt&&Date.now()>=Number(x.expiresAt)){items.splice(i,1);changed=true;}}if(changed){localStorage.setItem('winconMenuItems',JSON.stringify(items));if(typeof renderMenu==='function')renderMenu();}}catch(e){console.warn('[App Clip] cleanup',e);}}
  cleanupExpiredClips();setInterval(cleanupExpiredClips,60000);
  // Kiosk: use the authenticated session user, not the selected profile left over from setup.
- function currentUser(){try{const session=typeof getAuroraSession==='function'?getAuroraSession():null;if(!session?.userId)return null;const users=typeof getAuroraUsers==='function'?getAuroraUsers():[];return users.find(u=>String(u.id)===String(session.userId))||null;}catch(_){return null;}}
+ function currentUser(){try{const session=typeof getHorizonSession==='function'?getHorizonSession():null;if(!session?.userId)return null;const users=typeof getHorizonUsers==='function'?getHorizonUsers():[];return users.find(u=>String(u.id)===String(session.userId))||null;}catch(_){return null;}}
  function kioskAppFor(user){const items=typeof menuItems!=='undefined'&&Array.isArray(menuItems)?menuItems:[];const key=String(user?.kioskAppId||'');return items.find(a=>a&&(String(a.appId||a.id||a.type||a.title)===key||String(a.type||'')===key||String(a.title||'')===key));}
  function applyKiosk(user){if(!user?.kioskMode||window.__W12_KIOSK_ACTIVE__)return false;const app=kioskAppFor(user);if(!app){console.error('[Kiosk] configured app not found',user?.kioskAppId);return false;}
   window.__W12_KIOSK_ACTIVE__=true;window.__W12_KIOSK_APP__=app;window.__W12_KIOSK_LAUNCHING__=true;
@@ -25687,7 +25702,7 @@ console.log('[Wincon] Start menu and Sail Browser improvements loaded');
  window.__W12_ENTER_KIOSK_MODE__=applyKiosk;
  // Wrap the final window factory. Security options are deliberately allowed; ordinary extra windows are blocked.
  if(typeof window.createWindow==='function'&&!window.__W12_KIOSK_FACTORY_V2__){window.__W12_KIOSK_FACTORY_V2__=true;const old=window.createWindow;window.createWindow=function(options={}){if(window.__W12_KIOSK_ACTIVE__&&!window.__W12_KIOSK_LAUNCHING__&&!/セキュリティオプション/.test(String(options.title||'')))return null;const w=old.call(this,options);if(w&&window.__W12_KIOSK_ACTIVE__){w.classList?.add('w12-kiosk-app-window');const bars=w.querySelectorAll?.('.titlebar,.window-titlebar,.window-header,.title-bar,.titlebar-container');bars?.forEach(x=>x.style.setProperty('display','none','important'));}return w;};}
- // Catch login transitions even if another extension replaced continueAuroraAfterLogin earlier.
+ // Catch login transitions even if another extension replaced continueHorizonAfterLogin earlier.
  let kioskPolls=0;const kioskPoll=setInterval(()=>{kioskPolls++;const u=currentUser();if(u?.kioskMode&&!window.__W12_KIOSK_ACTIVE__)applyKiosk(u);if(window.__W12_KIOSK_ACTIVE__||kioskPolls>240)clearInterval(kioskPoll);},500);
 
  const css=`.w12mc{display:grid;grid-template-columns:190px minmax(0,1fr);height:100%;min-height:520px;gap:14px;color:inherit}.w12mc-side{border-right:1px solid #8885;padding:8px;display:flex;flex-direction:column;gap:6px}.w12mc-side button,.w12mc-card button,.w12mc-detail button{padding:9px;border:1px solid #8888;border-radius:8px;background:transparent;color:inherit;cursor:pointer;text-align:left}.w12mc-side button.active{background:#3878bd;color:white}.w12mc-main{min-width:0;overflow:auto;padding:8px}.w12mc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}.w12mc-card{border:1px solid #8886;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}.w12mc-card-head{display:flex;align-items:center;gap:10px}.w12mc-card-head>div:last-child{min-width:0}.w12mc-card h3{margin:0;overflow-wrap:anywhere}.w12mc-meta{font-size:12px;opacity:.72}.w12mc-detail{display:grid;grid-template-columns:170px minmax(0,1fr);gap:18px}.w12mc-detail-icon{width:150px;height:150px;border:1px solid #8886;border-radius:18px;display:grid;place-items:center}.w12mc-clip{outline:2px dashed currentColor;outline-offset:3px}.w12mc-pill{display:inline-block;padding:3px 7px;border-radius:20px;background:#7773;font-size:11px;margin-right:4px}@media(max-width:650px){.w12mc{grid-template-columns:1fr}.w12mc-side{border-right:0;border-bottom:1px solid #8885;display:flex;flex-direction:row;overflow:auto}.w12mc-side button{white-space:nowrap}.w12mc-detail{grid-template-columns:1fr}}`;
@@ -25735,7 +25750,7 @@ console.log('[Wincon] Start menu and Sail Browser improvements loaded');
   const form=(mode,app={})=>{
    currentFormMode=mode;currentFormApp=app;main.dataset.uploadedIconImage=app.iconImage||app.icon_image||'';
    const htmlSource=/^data:text\/html/i.test(String(app.source||'')),clipSource=String(app.appClipSource||''),clipHtml=/^data:text\/html/i.test(clipSource);
-   main.innerHTML=`<h2>${mode==='new'?'新しくアプリを作成':mode==='update'?'アップデートを配信':'アプリ情報'}</h2><label>アプリ名</label><input id="dTitle" style="width:100%" value="${esc(app.title||'')}"><label>アイコン（絵文字）</label><input id="dIcon" style="width:100%" value="${esc(app.icon||'📦')}"><label>アイコン画像をアップロード（任意）</label><input id="dIconImageFile" type="file" accept="image/*" style="width:100%"><img id="dIconPreview" src="${esc(app.iconImage||'')}" alt="アイコンプレビュー" style="display:${app.iconImage?'block':'none'};width:88px;height:88px;object-fit:contain;border:1px solid #8886;border-radius:12px;margin:8px 0"><label>Web版の配布URL（またはHTMLアップロード）</label><input id="dSource" style="width:100%" value="${htmlSource?'':esc(app.source||'')}"><input id="dSourceFile" type="file" accept="text/html,.html" style="width:100%;margin-top:6px"><small id="dSourceName">${htmlSource?'保存済みのHTMLがあります。新しいファイルを選ぶと置き換わります。':'URLまたはHTMLファイルを指定してください。'}</small><label>説明</label><textarea id="dDesc" style="width:100%;height:70px">${esc(app.description||'')}</textarea><label>バージョン</label><input id="dVersion" style="width:100%" value="${esc(mode==='update'?'':app.version||'1.0.0')}"><label>必要なWinconバージョン（例 13.0）</label><input id="dMin" style="width:100%" value="${esc(app.minWinconVersion||'12.0.0')}"><label>動作モード</label><select id="dMode"><option value="window">Window</option><option value="popup" ${app.popup?'selected':''}>Popup</option></select><label><input id="dGame" type="checkbox" ${isGame(app)?'checked':''}> ゲームとして公開</label><hr><label><input id="dClip" type="checkbox" ${isClip(app)?'checked':''}> App Clipを配信</label><div id="dClipWrap" style="display:${isClip(app)?'block':'none'};padding:10px;border:1px dashed #888;margin:8px 0"><p>App Clipは単体で配信できます。Web版を設定しない場合はApp Clip専用アプリとして公開されます。</p><label>App Clipの配布URL（またはHTMLアップロード）</label><input id="dClipSource" style="width:100%" value="${clipHtml?'':esc(clipSource)}"><input id="dClipFile" type="file" accept="text/html,.html" style="width:100%;margin-top:6px"><small id="dClipName">${clipHtml?'保存済みのApp Clip HTMLがあります。新しいファイルを選ぶと置き換わります。':clipSource?'既存のApp Clip URLがあります。':'URLまたはHTMLファイルを指定してください。'}</small><p>App Clipは追加後7日間利用できます。</p></div><button class="action" id="dPublish">公開</button><p id="dStatus"></p>`;
+   main.innerHTML=`<h2>${mode==='new'?'新しくアプリを作成':mode==='update'?'アップデートを配信':'アプリ情報'}</h2><label>アプリ名</label><input id="dTitle" style="width:100%" value="${esc(app.title||'')}"><label>アイコン（絵文字）</label><input id="dIcon" style="width:100%" value="${esc(app.icon||'📦')}"><label>アイコン画像をアップロード（任意）</label><input id="dIconImageFile" type="file" accept="image/*" style="width:100%"><img id="dIconPreview" src="${esc(app.iconImage||'')}" alt="アイコンプレビュー" style="display:${app.iconImage?'block':'none'};width:88px;height:88px;object-fit:contain;border:1px solid #8886;border-radius:12px;margin:8px 0"><label>Web版の配布URL（またはHTMLアップロード）</label><input id="dSource" style="width:100%" value="${htmlSource?'':esc(app.source||'')}"><input id="dSourceFile" type="file" accept="text/html,.html" style="width:100%;margin-top:6px"><small id="dSourceName">${htmlSource?'保存済みのHTMLがあります。新しいファイルを選ぶと置き換わります。':'URLまたはHTMLファイルを指定してください。'}</small><label>説明</label><textarea id="dDesc" style="width:100%;height:70px">${esc(app.description||'')}</textarea><label>バージョン</label><input id="dVersion" style="width:100%" value="${esc(mode==='update'?'':app.version||'1.0.0')}"><label>必要なWinconバージョン（例 13.0.1）</label><input id="dMin" style="width:100%" value="${esc(app.minWinconVersion||'13.0.1.0')}"><label>動作モード</label><select id="dMode"><option value="window">Window</option><option value="popup" ${app.popup?'selected':''}>Popup</option></select><label><input id="dGame" type="checkbox" ${isGame(app)?'checked':''}> ゲームとして公開</label><hr><label><input id="dClip" type="checkbox" ${isClip(app)?'checked':''}> App Clipを配信</label><div id="dClipWrap" style="display:${isClip(app)?'block':'none'};padding:10px;border:1px dashed #888;margin:8px 0"><p>App Clipは単体で配信できます。Web版を設定しない場合はApp Clip専用アプリとして公開されます。</p><label>App Clipの配布URL（またはHTMLアップロード）</label><input id="dClipSource" style="width:100%" value="${clipHtml?'':esc(clipSource)}"><input id="dClipFile" type="file" accept="text/html,.html" style="width:100%;margin-top:6px"><small id="dClipName">${clipHtml?'保存済みのApp Clip HTMLがあります。新しいファイルを選ぶと置き換わります。':clipSource?'既存のApp Clip URLがあります。':'URLまたはHTMLファイルを指定してください。'}</small><p>App Clipは追加後7日間利用できます。</p></div><button class="action" id="dPublish">公開</button><p id="dStatus"></p>`;
   };
   const load=async()=>{try{const r=await fetch(api()+'?catalog=1',{cache:'no-store'});const j=await r.json();own=(Array.isArray(j.data)?j.data:[]).map(a=>({...a,iconImage:a.iconImage??a.icon_image,installCount:a.installCount??a.install_count??a.total_installs??0,isGame:a.isGame??a.is_game,appClipEnabled:a.appClipEnabled??a.app_clip_enabled,appClipSource:a.appClipSource??a.app_clip_source,source:a.source??a.web_source,minWinconVersion:a.minWinconVersion??a.min_wincon_version,monthlyStats:a.monthlyStats??a.monthly_stats??[],yearlyStats:a.yearlyStats??a.yearly_stats??[],rank:a.rank??a.rank_all??null,gameRank:a.gameRank??a.rank_game??null,awards:Array.isArray(a.awards)?a.awards:[]})).filter(a=>a.author===author);listView();}catch(e){main.textContent='読み込み失敗: '+e.message;}};
   const listView=()=>{main.innerHTML='<h2>公開中のアプリ一覧</h2><div id="w12devList"></div>';const box=main.querySelector('#w12devList');if(!own.length){box.textContent='公開中のアプリはありません。';return;}own.forEach(a=>{const b=document.createElement('button');b.style.cssText='display:block;width:100%;text-align:left;padding:12px;margin:6px 0';b.innerHTML=`${esc(a.icon||'📦')} ${esc(a.title)} · ${esc(a.version||'1.0.0')} · ⬇ ${Number(a.installCount||0).toLocaleString()}`;b.onclick=()=>{selected=a;const chart=(rows,key,label)=>{const data=(Array.isArray(rows)?rows:[]).slice(-12);if(!data.length)return '<p style="opacity:.65">まだ集計データがありません。</p>';const max=Math.max(1,...data.map(x=>Number(x.installs)||0));return `<div style="display:grid;gap:7px;margin:10px 0 18px">${data.map(x=>{const value=Number(x.installs)||0;const raw=x[key]||'';const name=String(raw).slice(0,10);return `<div style="display:grid;grid-template-columns:90px minmax(0,1fr) 55px;gap:8px;align-items:center;font-size:12px"><span>${esc(name)}</span><span style="height:13px;background:#7773;border-radius:8px;overflow:hidden"><i style="display:block;height:100%;width:${Math.max(value?2:0,value/max*100)}%;background:linear-gradient(90deg,#2678c8,#42c6a5);border-radius:8px"></i></span><b style="text-align:right">${value.toLocaleString()}</b></div>`}).join('')}</div>`};const awardText=(a.awards||[]).map(x=>`${x.title||x.name||x.award_code||'Award'} (${x.period_start||x.year||''})`).join('、')||'受賞歴はまだありません。';main.innerHTML=`<h2>${esc(a.title)}</h2><div style="display:flex;gap:10px;flex-wrap:wrap;margin:12px 0"><div class="setting-group">累計インストール<br><b>${Number(a.installCount||0).toLocaleString()}</b></div><div class="setting-group">総合ランキング<br><b>${a.rank?`#${a.rank}`:'未集計'}</b></div>${isGame(a)?`<div class="setting-group">ゲームランキング<br><b>${a.gameRank?`#${a.gameRank}`:'未集計'}</b></div>`:''}</div><h3>月別インストール</h3>${chart(a.monthlyStats,'month','月')}<h3>年別インストール</h3>${chart(a.yearlyStats,'year','年')}<h3>アワード</h3><p>${esc(awardText)}</p><p style="font-size:12px;opacity:.65">集計はWinconから記録された初回インストールを基準にしています。</p><button id="devBack">戻る</button>`;main.querySelector('#devBack').onclick=listView;};box.appendChild(b);});};
@@ -25750,7 +25765,7 @@ console.log('[Wincon] Start menu and Sail Browser improvements loaded');
     if(file.size>8*1024*1024){alert('アイコン画像は8MB以下にしてください');input.value='';return;}
     try{
      let imageData;
-     if(typeof readAuroraImage==='function')imageData=await readAuroraImage(file,512,512);
+     if(typeof readHorizonImage==='function')imageData=await readHorizonImage(file,512,512);
      else imageData=await new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result));r.onerror=()=>reject(r.error);r.readAsDataURL(file);});
      main.dataset.uploadedIconImage=String(imageData);
      const preview=main.querySelector('#dIconPreview');if(preview){preview.src=String(imageData);preview.style.display='block';}
@@ -25797,40 +25812,22 @@ console.log('[Wincon] Start menu and Sail Browser improvements loaded');
  // OOBE is an internal first-run flow, not a normal Start-menu app.
  try{if(typeof menuItems!=='undefined'&&Array.isArray(menuItems)){let changed=false;for(const item of menuItems){if(item&&(item.type==='oobe'||item.title==='OOBE')&&item.hidden!==true){item.hidden=true;changed=true;}}if(changed)localStorage.setItem('winconMenuItems',JSON.stringify(menuItems));}}catch(e){console.warn('[OOBE] hide standalone launcher:',e);}
 
- // Start search: do not assume that #menu is the direct parent. The native
- // renderer may rebuild the menu, so this delegated listener survives rebuilds.
- document.addEventListener('input',ev=>{
-  const input=ev.target;
-  if(!(input instanceof HTMLInputElement) || !input.classList.contains('w12-start-search')) return;
-  const menu=input.closest('#menu')||document;
-  const q=String(input.value||'').trim().toLocaleLowerCase();
-  const rows=[...menu.querySelectorAll('.w12-start-app')];
-  let count=0;
-  for(const row of rows){
-   const name=String(row.querySelector('.w12-start-app-name')?.textContent||row.textContent||'').toLocaleLowerCase();
-   const match=!q||name.includes(q);
-   row.hidden=!match;
-   row.style.setProperty('display',match?'flex':'none');
-   if(match)count++;
-  }
-  const noMatch=menu.querySelector('.w12-start-no-match');
-  if(noMatch){noMatch.hidden=count!==0;noMatch.style.display=count?'none':'';}
- },true);
+ // Start search is handled once by renderStartMenu's local input listener.
 
  // One kiosk implementation at the end of the load chain. A profile merely
  // selected on the lock screen is NOT a logged-in user; require wincon10_session.
  function sessionUser(){
   try{
-   const session=typeof getAuroraSession==='function'?getAuroraSession():null;
+   const session=typeof getHorizonSession==='function'?getHorizonSession():null;
    let userId=session?.userId||'';
    // The storage-isolation layer also records the active profile in sessionStorage.
    // This fallback is important when a profile is switched after the global session write.
    if(!userId){try{userId=sessionStorage.getItem('wincon12_storage_scope')||'';}catch(_){}}
    if(!userId)return null;
-   const users=typeof getAuroraUsers==='function'?getAuroraUsers():[];
+   const users=typeof getHorizonUsers==='function'?getHorizonUsers():[];
    const found=users.find(u=>String(u.id)===String(userId));
    if(found)return found;
-   const current=typeof getAuroraUser==='function'?getAuroraUser():null;
+   const current=typeof getHorizonUser==='function'?getHorizonUser():null;
    return current&&String(current.id)===String(userId)?current:null;
   }catch(e){console.warn('[Kiosk] session read failed',e);return null;}
  }
@@ -25887,7 +25884,7 @@ console.log('[Wincon] Start menu and Sail Browser improvements loaded');
   window.__W12_KIOSK_ACTIVE__=true;
   window.__W12_KIOSK_APP__=app;
   window.__W12_KIOSK_LAUNCHING__=true;
-  try{if(typeof startAuroraDesktop==='function')startAuroraDesktop();}catch(e){console.warn('[Kiosk] desktop startup:',e);}
+  try{if(typeof startHorizonDesktop==='function')startHorizonDesktop();}catch(e){console.warn('[Kiosk] desktop startup:',e);}
   const styleId='w12KioskDeterministicStyle';
   if(!document.getElementById(styleId)){
    const st=document.createElement('style');st.id=styleId;
@@ -25955,10 +25952,10 @@ console.log('[Wincon] Start menu and Sail Browser improvements loaded');
  window.__W12_ENTER_KIOSK_MODE__=enterKiosk;
 
  // Wrap the final login continuation. Normal profiles use the original flow.
- const originalContinue=window.continueAuroraAfterLogin;
+ const originalContinue=window.continueHorizonAfterLogin;
  if(typeof originalContinue==='function'&&!window.__W12_FINAL_KIOSK_LOGIN_HOOK__){
   window.__W12_FINAL_KIOSK_LOGIN_HOOK__=true;
-  window.continueAuroraAfterLogin=function(...args){
+  window.continueHorizonAfterLogin=function(...args){
    const user=sessionUser();
    if(user?.kioskMode)return enterKiosk(user);
    return originalContinue.apply(this,args);
@@ -26029,34 +26026,14 @@ console.log('[Wincon] Start menu and Sail Browser improvements loaded');
  let hidePass=0;
  const hideTimer=setInterval(()=>{hidePass++;hideKeyMap();if(hidePass>=24)clearInterval(hideTimer);},500);
 
- // Capture-based search works even when the Start menu is re-rendered or its
- // own event handler was replaced by another extension.
- document.addEventListener('input',event=>{
-  const input=event.target;
-  if(!(input instanceof HTMLInputElement))return;
-  if(!input.matches('#menu .w12-start-search,#menu .wincon-menu-search'))return;
-  const menu=document.getElementById('menu')||document;
-  const q=String(input.value||'').trim().toLocaleLowerCase();
-  const rows=[...menu.querySelectorAll('.w12-start-app,.w12-start-tile,.menu-item')];
-  const unique=[...new Set(rows)];
-  let shown=0;
-  for(const row of unique){
-   const item=row.__winconItem||null;
-   const text=[item?.title,item?.name,item?.icon,row.textContent].filter(Boolean).join(' ').toLocaleLowerCase();
-   const match=!q||text.includes(q);
-   row.hidden=!match;
-   row.style.display=match?'':'none';
-   if(match)shown++;
-  }
-  const empty=menu.querySelector('.w12-start-no-match,.wincon-menu-empty');
-  if(empty){empty.hidden=shown!==0;empty.style.display=shown?'none':'';}
- },true);
+ // Start search is intentionally not handled here: the renderer owns one
+ // local listener, avoiding repeated scans of every .menu-item on each keystroke.
 
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  window.openWinconHints=function(){
   const content=`
   <div id="w12Hints" style="height:100%;display:flex;flex-direction:column;min-height:0;background:#f4f6f9;color:#172334;font:14px 'Segoe UI',sans-serif">
-   <div style="padding:16px 18px;background:#173b61;color:white"><div style="font-size:12px;opacity:.8">Wincon 13 Aurora · HELP</div><h2 style="margin:4px 0">Wincon ヒント</h2><div style="opacity:.85">モジュールの導入から設定・トラブル対応まで、操作を順番に学べます。</div></div>
+   <div style="padding:16px 18px;background:#173b61;color:white"><div style="font-size:12px;opacity:.8">WINCON 13 Aurora · HELP</div><h2 style="margin:4px 0">Wincon ヒント</h2><div style="opacity:.85">モジュールの導入から設定・トラブル対応まで、操作を順番に学べます。</div></div>
    <div style="display:grid;grid-template-columns:190px minmax(0,1fr);gap:0;flex:1;min-height:0">
     <nav data-hnav style="padding:10px;background:#e6ebf1;overflow:auto;display:flex;flex-direction:column;gap:5px">
      <button data-tab="start">はじめに</button><button data-tab="install">モジュールの導入</button><button data-tab="clip">App Clip</button><button data-tab="game">Game Mode</button><button data-tab="oobe">OOBE</button><button data-tab="dev">開発者・公開</button><button data-tab="browser">ブラウザ</button><button data-tab="kiosk">キオスク</button><button data-tab="demo">安全なデモ</button><button data-tab="trouble">困ったとき</button>
@@ -26372,7 +26349,7 @@ console.log('[Wincon] Start menu and Sail Browser improvements loaded');
     const modules=policy.autoInstallApps.length?await readModuleCatalog():[];
     const selected=policy.autoInstallApps.map(id=>modules.find(module=>module.id===id));
     if(selected.some(module=>!module))throw new Error('選択したModule Centerアプリの一部がカタログに見つかりません');
-    const currentVersion=String(window.WINCON_VERSION||'13.0').split('.').map(value=>Number.parseInt(value,10)||0);
+    const currentVersion=String(window.WINCON_VERSION||'13.0.1').split('.').map(value=>Number.parseInt(value,10)||0);
     for(const module of selected){
      const required=String(module.minWinconVersion||'0').split('.').map(value=>Number.parseInt(value,10)||0);
      for(let index=0;index<Math.max(currentVersion.length,required.length);index++){
@@ -26561,5 +26538,6 @@ console.log('[Wincon] Start menu and Sail Browser improvements loaded');
  console.info('[Wincon Policy] enterprise policy and diagnostics ready');
 })();
 </script>
+
 </body>
 </html>
